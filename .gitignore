@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+
+# original source photos in the project root (the site uses the optimised copies in assets/)
+/*.png
+/*.jpg
+/*.jpeg
