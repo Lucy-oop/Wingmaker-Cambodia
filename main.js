@@ -2,6 +2,63 @@
 (() => {
   document.documentElement.classList.add('js');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------------- Site settings (site-config.js) ---------------- */
+  const CFG = window.SITE_CONFIG || {};
+  const STATUS = { offline: 'open', online: 'open', ...(CFG.programs || {}) }; // 'open' | 'coming-soon' | 'hidden'
+  const FORMS = CFG.enrollForms || {};
+  const INTAKE = CFG.intake || {};
+  const OPEN_KEYS = ['offline', 'online'].filter((k) => STATUS[k] === 'open');
+
+  /* ---------------- Language: English / Khmer (i18n.js) ---------------- */
+  const I18N = window.I18N || { km: {}, ui: {} };
+  // English lives in the HTML; remember it before anything rewrites the text
+  const i18nEls = [...document.querySelectorAll('[data-i18n]')].map((el) => ({ el, key: el.dataset.i18n, en: el.innerHTML }));
+  let lang = 'en';
+  try { if (localStorage.getItem('wm-lang') === 'km') lang = 'km'; } catch (e) { /* storage blocked */ }
+  const qLang = new URLSearchParams(location.search).get('lang'); // ?lang=km links straight to Khmer
+  if (qLang === 'km' || qLang === 'en') lang = qLang;
+  const ui = () => (I18N.ui && (I18N.ui[lang] || I18N.ui.en)) || {};
+  const langHooks = []; // sections that rebuild their own text on a language change
+
+  const KM_DIGITS = '០១២៣៤៥៦៧៨៩';
+  const kmNum = (v) => String(v).replace(/\d/g, (d) => KM_DIGITS[d]);
+  const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const MONTHS_KM = ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'];
+  const fmtDate = (iso) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return lang === 'km' ? `${kmNum(d)} ${MONTHS_KM[m - 1]} ${kmNum(y)}` : `${d} ${MONTHS_LONG[m - 1]} ${y}`;
+  };
+
+  const applyText = () => {
+    document.documentElement.lang = lang;
+    i18nEls.forEach(({ el, key, en }) => {
+      const v = lang === 'km' ? I18N.km[key] : en;
+      if (v == null) return;
+      el.innerHTML = v;
+      if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.trim());
+    });
+    const h1 = document.querySelector('.hero__title');
+    if (h1) h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+  };
+
+  // next intake: date, days, time, duration come from site-config.js
+  const renderIntake = () => {
+    const pick = (v) => (v ? (v[lang] || v.en || '') : '');
+    const set = (k, html) => document.querySelectorAll(`[data-cfg="${k}"]`).forEach((el) => { el.innerHTML = html; });
+    if (INTAKE.date) {
+      const d = fmtDate(INTAKE.date);
+      set('date', esc(d));
+      if (ui().note) set('note', esc(ui().note(d)));
+    }
+    if (INTAKE.days) set('days', esc(pick(INTAKE.days)));
+    if (INTAKE.time) set('time', esc(pick(INTAKE.time)));
+    if (INTAKE.duration) set('duration', esc(pick(INTAKE.duration)));
+  };
+
+  if (lang !== 'en') applyText();
+  renderIntake();
 
   /* ---------------- Nav ---------------- */
   const nav = document.getElementById('nav');
@@ -9,7 +66,7 @@
   const links = document.getElementById('navLinks');
   const bubble = links.querySelector('.nav__bubble');
   const navLinks = [...links.querySelectorAll('.nav__link')];
-  const mqMobile = window.matchMedia('(max-width: 960px)');
+  const mqMobile = window.matchMedia('(max-width: 1120px)');
   let menuOpen = false;
 
   // scroll: solid pill once scrolled, progress line, hide on scroll down / show on scroll up
@@ -58,7 +115,7 @@
     });
     if (!links.matches(':hover')) moveBubble(activeLink);
   };
-  const spyTargets = ['top', 'why', 'program', 'team', 'recruitment', 'consult', 'contact']
+  const spyTargets = ['top', 'why', 'program', 'team', 'activity', 'recruitment', 'partners', 'consult', 'contact']
     .map((id) => document.getElementById(id)).filter(Boolean);
   const spyIO = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) setActive(en.target.id); });
@@ -89,7 +146,7 @@
     if (e.key === 'Escape') { setMenu(false); toggle.focus(); return; }
     if (e.key !== 'Tab') return;
     // cycle through toggle + menu links in visual order, never leaving the sheet
-    const focusables = [toggle, ...links.querySelectorAll('a')];
+    const focusables = [toggle, ...links.querySelectorAll('a'), ...document.querySelectorAll('.lang button')];
     const i = focusables.indexOf(document.activeElement);
     e.preventDefault();
     focusables[(i + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length].focus();
@@ -101,7 +158,8 @@
 
   /* ---------------- Headline character roll ---------------- */
   let delay = 0.15;
-  document.querySelectorAll('[data-roll]').forEach((line) => {
+  // per-character roll would break Khmer glyph shaping, so the Khmer headline just fades in
+  (lang === 'en' ? document.querySelectorAll('[data-roll]') : []).forEach((line) => {
     const walk = (node) => {
       [...node.childNodes].forEach((child) => {
         if (child.nodeType === 3) {
@@ -134,13 +192,15 @@
   });
 
   /* ---------------- Enrollment forms (Google Forms) ----------------
-     Paste the client's Google Form links here. Either the full
-     "https://docs.google.com/forms/d/e/…/viewform" link or a forms.gle short link works.
-     While a link is empty, the popup offers Telegram / phone instead. */
-  const ENROLL_FORMS = {
-    online:  { title: 'Online Cabin Crew Preparation Program', url: '' },
-    offline: { title: 'Offline Cabin Crew Preparation Program', url: '' },
-  };
+     Form links are set in site-config.js (enrollForms). While a link is empty,
+     the popup offers Telegram / WhatsApp / phone instead. */
+  const WA_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
+  const TG_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3z"/></svg>';
+
+  // the main "Enroll now" button points at the first program that is open
+  document.querySelectorAll('[data-enroll-main]').forEach((b) => {
+    if (OPEN_KEYS.length) b.dataset.enroll = OPEN_KEYS[0]; else b.removeAttribute('data-enroll');
+  });
 
   const dialog = document.getElementById('enrollDialog');
   const dialogBody = document.getElementById('enrollBody');
@@ -151,27 +211,29 @@
     u.searchParams.set('embedded', 'true');
     return u.toString();
   };
-  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let PROGRAMS = {}; // filled below; used here for the popup title
   const openEnroll = (key) => {
-    const form = ENROLL_FORMS[key];
-    if (!form) return false;
+    if (!(key in STATUS) || STATUS[key] !== 'open') return false;
+    const url = FORMS[key] || '';
     if (!dialog || typeof dialog.showModal !== 'function') {
-      if (form.url) { window.open(form.url, '_blank', 'noopener'); return true; }
+      if (url) { window.open(url, '_blank', 'noopener'); return true; }
       return false;
     }
-    dialogTitle.textContent = form.title;
-    if (form.url) {
+    const title = (PROGRAMS[key] && PROGRAMS[key][lang].title) || '';
+    const t = ui();
+    dialogTitle.textContent = title;
+    if (url) {
       dialogBody.innerHTML =
-        `<iframe class="enroll__frame" src="${esc(toEmbed(form.url))}" title="${esc(form.title)} enrollment form" loading="lazy">Loading…</iframe>` +
-        `<div class="enroll__bar"><span>Form not loading?</span><a href="${esc(form.url)}" target="_blank" rel="noopener">Open the form in a new tab ↗</a></div>`;
+        `<iframe class="enroll__frame" src="${esc(toEmbed(url))}" title="${esc(title)}" loading="lazy">Loading…</iframe>` +
+        `<div class="enroll__bar"><span>${esc(t.dlgNotLoading)}</span><a href="${esc(url)}" target="_blank" rel="noopener">${esc(t.dlgOpenTab)}</a></div>`;
     } else {
       dialogBody.innerHTML =
         '<div class="enroll__empty">' +
-        '<h3>Online enrollment opens soon.</h3>' +
-        '<p>Our enrollment form is being set up. In the meantime, message or call us and we\'ll reserve your seat for the next intake.</p>' +
+        `<h3>${esc(t.dlgSoonTitle)}</h3><p>${esc(t.dlgSoonText)}</p>` +
         '<div class="enroll__actions">' +
-        '<a class="btn btn--primary" href="https://t.me/wingmakerkh" target="_blank" rel="noopener">Message on Telegram</a>' +
-        '<a class="btn btn--navy" href="tel:+855964416322">Call +855 96 441 6322</a>' +
+        `<a class="btn btn--primary" href="https://t.me/wingmakerkh" target="_blank" rel="noopener">${TG_ICON}${esc(t.telegram)}</a>` +
+        `<a class="btn btn--wa" href="https://wa.me/855964416322" target="_blank" rel="noopener">${WA_ICON}${esc(t.whatsapp)}</a>` +
+        `<a class="btn btn--navy" href="tel:+855964416322">${esc(t.call)}</a>` +
         '</div></div>';
     }
     dialog.showModal();
@@ -179,8 +241,8 @@
     return true;
   };
   document.querySelectorAll('[data-enroll]').forEach((btn) => {
-    const form = ENROLL_FORMS[btn.dataset.enroll];
-    if (form && form.url) { btn.href = form.url; btn.target = '_blank'; btn.rel = 'noopener'; } // works without the popup too
+    const url = FORMS[btn.dataset.enroll];
+    if (url && STATUS[btn.dataset.enroll] === 'open') { btn.href = url; btn.target = '_blank'; btn.rel = 'noopener'; } // works without the popup too
     btn.addEventListener('click', (e) => { if (openEnroll(btn.dataset.enroll)) e.preventDefault(); });
   });
   if (dialog) {
@@ -192,53 +254,105 @@
     });
   }
 
-  /* ---------------- Programs: format switcher ---------------- */
-  const PROGRAMS = {
-    online: {
-      num: 'Program 01', label: 'Online program',
-      title: 'Online Cabin Crew Preparation Program',
-      tag: 'Learn Anywhere. Prepare with Confidence.',
-      desc: 'A flexible online training program for aspiring cabin crew candidates who want to prepare for airline recruitment from home.',
-      facts: {
-        format: 'Online classes via Zoom / Google Meet',
-        duration: '4–8 weeks (suggested)',
-        type: 'Live online sessions and recorded lessons',
-        materials: 'Digital notes, worksheets and practice exercises',
-      },
-      learn: [
-        'Introduction to the aviation industry and cabin crew responsibilities',
-        'English communication and speaking skills',
-        'Cabin crew grooming and professional personality',
-        'Customer service and passenger handling',
-        'Airline CV and application preparation',
-        'Airline interview questions and answers',
-        'Group discussion and online mock interviews',
-      ],
-      benefits: ['Flexible learning schedule', 'Learn from any location', 'Instructor guidance and feedback', 'Recorded lessons for revision', 'Interview preparation and practice'],
-      cta: 'Enroll in the online program',
-    },
+  /* ---------------- Programs: format switcher ----------------
+     Text for both programs, in English and Khmer. Which programs show, and
+     whether they are open or "coming soon", is set in site-config.js. */
+  PROGRAMS = {
     offline: {
-      num: 'Program 02', label: 'In-class program',
-      title: 'Offline Cabin Crew Preparation Program',
-      tag: 'Practice in Person. Perform with Confidence.',
-      desc: 'An intensive classroom-based training program that focuses on practical skills, professional presentation and real-life airline recruitment simulations.',
-      facts: {
-        format: 'Face-to-face classroom training',
-        duration: '4–8 weeks (suggested)',
-        type: 'Instructor-led lessons and practical workshops',
-        materials: 'Printed notes, worksheets and training activities',
+      en: {
+        num: 'Program 01', label: 'In-class program',
+        title: 'Offline Cabin Crew Preparation Program',
+        tag: 'Practice in Person. Perform with Confidence.',
+        desc: 'An intensive classroom-based training program that focuses on practical skills, professional presentation and real-life airline recruitment simulations.',
+        facts: {
+          format: 'Face-to-face classroom training',
+          duration: '5–10 weeks (suggested)',
+          type: 'Instructor-led lessons and practical workshops',
+          materials: 'Printed notes, worksheets and training activities',
+        },
+        learn: [
+          'Aviation industry knowledge and cabin crew responsibilities',
+          'English communication and speaking practice',
+          'Professional grooming, posture and body language',
+          'Customer service and passenger interaction role-play',
+          'CV preparation and airline application guidance',
+          'Face-to-face airline interview simulations',
+          'Group discussions and assessment-day practice',
+        ],
+        benefits: ['Direct instructor support', 'Hands-on practical training', 'Professional grooming practice', 'Realistic interview simulations', 'Personal performance feedback', 'Confidence-building activities'],
+        cta: 'Enroll in the in-class program',
       },
-      learn: [
-        'Aviation industry knowledge and cabin crew responsibilities',
-        'English communication and speaking practice',
-        'Professional grooming, posture and body language',
-        'Customer service and passenger interaction role-play',
-        'CV preparation and airline application guidance',
-        'Face-to-face airline interview simulations',
-        'Group discussions and assessment-day practice',
-      ],
-      benefits: ['Direct instructor support', 'Hands-on practical training', 'Professional grooming practice', 'Realistic interview simulations', 'Personal performance feedback', 'Confidence-building activities'],
-      cta: 'Enroll in the in-class program',
+      km: {
+        num: 'កម្មវិធី ០១', label: 'កម្មវិធីរៀនក្នុងថ្នាក់',
+        title: 'កម្មវិធីត្រៀមខ្លួនជាបុគ្គលិកបម្រើការលើយន្តហោះ (ក្នុងថ្នាក់)',
+        tag: 'អនុវត្តផ្ទាល់។ បង្ហាញខ្លួនដោយទំនុកចិត្ត។',
+        desc: 'កម្មវិធីបណ្តុះបណ្តាលយ៉ាងយកចិត្តទុកដាក់ក្នុងថ្នាក់រៀន ដែលផ្តោតលើជំនាញអនុវត្ត ការបង្ហាញខ្លួនប្រកបដោយវិជ្ជាជីវៈ និងការក្លែងធ្វើការជ្រើសរើសបុគ្គលិករបស់ក្រុមហ៊ុនអាកាសចរណ៍ដូចការពិត។',
+        facts: {
+          format: 'ការបណ្តុះបណ្តាលផ្ទាល់ក្នុងថ្នាក់រៀន',
+          duration: '៥–១០ សប្តាហ៍ (ណែនាំ)',
+          type: 'មេរៀនដឹកនាំដោយគ្រូ និងសិក្ខាសាលាអនុវត្ត',
+          materials: 'ឯកសារបោះពុម្ព សន្លឹកកិច្ចការ និងសកម្មភាពហ្វឹកហាត់',
+        },
+        learn: [
+          'ចំណេះដឹងអំពីវិស័យអាកាសចរណ៍ និងតួនាទីរបស់បុគ្គលិកបម្រើការលើយន្តហោះ',
+          'ការទំនាក់ទំនង និងការហាត់និយាយភាសាអង់គ្លេស',
+          'ការតុបតែងខ្លួន ឥរិយាបថ និងភាសាកាយវិការប្រកបដោយវិជ្ជាជីវៈ',
+          'ការដើរតួអំពីសេវាកម្មអតិថិជន និងការទំនាក់ទំនងជាមួយអ្នកដំណើរ',
+          'ការរៀបចំ CV និងការណែនាំអំពីការដាក់ពាក្យ',
+          'ការក្លែងធ្វើសម្ភាសន៍ផ្ទាល់ ដូចក្រុមហ៊ុនអាកាសចរណ៍',
+          'ការពិភាក្សាជាក្រុម និងការហាត់សមសម្រាប់ថ្ងៃវាយតម្លៃ',
+        ],
+        benefits: ['ការគាំទ្រផ្ទាល់ពីគ្រូ', 'ការហ្វឹកហាត់អនុវត្តជាក់ស្តែង', 'ការហាត់តុបតែងខ្លួនប្រកបដោយវិជ្ជាជីវៈ', 'ការក្លែងធ្វើសម្ភាសន៍ដូចការពិត', 'មតិកែលម្អផ្ទាល់ខ្លួនលើការអនុវត្ត', 'សកម្មភាពកសាងទំនុកចិត្ត'],
+        cta: 'ចុះឈ្មោះកម្មវិធីរៀនក្នុងថ្នាក់',
+      },
+    },
+    online: {
+      en: {
+        num: 'Program 02', label: 'Online program',
+        title: 'Online Cabin Crew Preparation Program',
+        tag: 'Learn Anywhere. Prepare with Confidence.',
+        desc: 'A flexible online training program for aspiring cabin crew candidates who want to prepare for airline recruitment from home.',
+        facts: {
+          format: 'Online classes via Zoom / Google Meet',
+          duration: '5–10 weeks (suggested)',
+          type: 'Live online sessions and recorded lessons',
+          materials: 'Digital notes, worksheets and practice exercises',
+        },
+        learn: [
+          'Introduction to the aviation industry and cabin crew responsibilities',
+          'English communication and speaking skills',
+          'Cabin crew grooming and professional personality',
+          'Customer service and passenger handling',
+          'Airline CV and application preparation',
+          'Airline interview questions and answers',
+          'Group discussion and online mock interviews',
+        ],
+        benefits: ['Flexible learning schedule', 'Learn from any location', 'Instructor guidance and feedback', 'Recorded lessons for revision', 'Interview preparation and practice'],
+        cta: 'Enroll in the online program',
+      },
+      km: {
+        num: 'កម្មវិធី ០២', label: 'កម្មវិធីអនឡាញ',
+        title: 'កម្មវិធីត្រៀមខ្លួនជាបុគ្គលិកបម្រើការលើយន្តហោះ (អនឡាញ)',
+        tag: 'រៀនគ្រប់ទីកន្លែង។ ត្រៀមខ្លួនដោយទំនុកចិត្ត។',
+        desc: 'កម្មវិធីបណ្តុះបណ្តាលអនឡាញដែលអាចបត់បែនបាន សម្រាប់បេក្ខជនដែលចង់ត្រៀមខ្លួនសម្រាប់ការជ្រើសរើសបុគ្គលិករបស់ក្រុមហ៊ុនអាកាសចរណ៍ពីផ្ទះ។',
+        facts: {
+          format: 'ថ្នាក់អនឡាញតាម Zoom / Google Meet',
+          duration: '៥–១០ សប្តាហ៍ (ណែនាំ)',
+          type: 'វគ្គផ្ទាល់តាមអនឡាញ និងមេរៀនថតទុក',
+          materials: 'ឯកសារឌីជីថល សន្លឹកកិច្ចការ និងលំហាត់អនុវត្ត',
+        },
+        learn: [
+          'សេចក្តីផ្តើមអំពីវិស័យអាកាសចរណ៍ និងតួនាទីរបស់បុគ្គលិកបម្រើការលើយន្តហោះ',
+          'ជំនាញទំនាក់ទំនង និងការនិយាយភាសាអង់គ្លេស',
+          'ការតុបតែងខ្លួន និងបុគ្គលិកលក្ខណៈប្រកបដោយវិជ្ជាជីវៈ',
+          'សេវាកម្មអតិថិជន និងការយកចិត្តទុកដាក់អ្នកដំណើរ',
+          'ការរៀបចំ CV និងពាក្យសុំការងារអាកាសចរណ៍',
+          'សំណួរ និងចម្លើយសម្ភាសន៍របស់ក្រុមហ៊ុនអាកាសចរណ៍',
+          'ការពិភាក្សាជាក្រុម និងការសម្ភាសន៍សាកល្បងតាមអនឡាញ',
+        ],
+        benefits: ['កាលវិភាគសិក្សាបត់បែន', 'រៀនពីគ្រប់ទីកន្លែង', 'ការណែនាំ និងមតិកែលម្អពីគ្រូ', 'មេរៀនថតទុកសម្រាប់រំលឹក', 'ការត្រៀម និងហាត់សមសម្ភាសន៍'],
+        cta: 'ចុះឈ្មោះកម្មវិធីអនឡាញ',
+      },
     },
   };
 
@@ -250,22 +364,36 @@
   };
   const setEnrollTarget = (btn, key) => {
     btn.dataset.enroll = key;
-    const url = ENROLL_FORMS[key] && ENROLL_FORMS[key].url;
+    const url = STATUS[key] === 'open' && FORMS[key];
     btn.href = url || '#consult';
     if (url) { btn.target = '_blank'; btn.rel = 'noopener'; } else { btn.removeAttribute('target'); }
   };
 
   const enrollBar = document.querySelector('[data-enroll-bar]');
   const pgm = document.querySelector('[data-pgm]');
+  let currentSoon = false; // selected program is "coming soon": no enroll button, no sticky bar
   if (pgm) {
+    const tablist = pgm.querySelector('[role="tablist"]');
+    // drop hidden programs; with only one left there is nothing to switch
+    pgm.querySelectorAll('[role="tab"]').forEach((t) => { if (STATUS[t.dataset.format] === 'hidden') t.remove(); });
     const tabs = [...pgm.querySelectorAll('[role="tab"]')];
+    if (!tabs.length) {
+      pgm.hidden = true;
+    } else {
+      if (tabs.length < 2) tablist.hidden = true;
+      tabs.forEach((t) => { t.querySelector('[data-soon]').hidden = STATUS[t.dataset.format] !== 'coming-soon'; });
+    }
     const pill = pgm.querySelector('.pgm__pill');
     const panel = pgm.querySelector('[role="tabpanel"]');
     const F = (k) => panel.querySelector(`[data-f="${k}"]`);
-    let current = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+    const notice = panel.querySelector('[data-pgm-notice]');
+    const enrollBtn = panel.querySelector('[data-pgm-enroll]');
+    const notifyBtn = panel.querySelector('[data-pgm-notify]');
+    // start on the first open program
+    let current = Math.max(0, tabs.findIndex((t) => STATUS[t.dataset.format] === 'open'));
 
-    const fill = (key) => {
-      const p = PROGRAMS[key];
+    const fill = (key, { flash = true } = {}) => {
+      const p = PROGRAMS[key][lang];
       F('num').textContent = p.num;
       F('title').textContent = p.title;
       F('tag').textContent = p.tag;
@@ -275,6 +403,7 @@
         const dd = F(k);
         if (dd.textContent === v) return;
         dd.textContent = v;
+        if (!flash) return;
         const tile = dd.parentElement;
         tile.classList.remove('is-changed');
         void tile.offsetWidth;
@@ -282,9 +411,14 @@
       });
       F('learn').innerHTML = p.learn.map((t, i) => `<li style="--ci:${i}"><span>${esc(t)}</span></li>`).join('');
       F('benefits').innerHTML = p.benefits.map((t) => `<li>${esc(t)}</li>`).join('');
+      currentSoon = STATUS[key] === 'coming-soon';
+      notice.hidden = !currentSoon;
+      enrollBtn.hidden = currentSoon;
+      notifyBtn.hidden = !currentSoon;
       document.querySelectorAll('[data-pgm-enroll], [data-enroll-bar] [data-enroll]').forEach((b) => setEnrollTarget(b, key));
       const label = enrollBar && enrollBar.querySelector('[data-bar-label]');
       if (label) label.textContent = p.label;
+      if (enrollBar) enrollBar.dispatchEvent(new Event('wm:sync'));
     };
 
     const select = (i, { focus = false } = {}) => {
@@ -307,8 +441,14 @@
       }, 200);
     };
 
+    if (tabs.length) {
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === current)); t.tabIndex = k === current ? 0 : -1; });
+      panel.setAttribute('aria-labelledby', tabs[current].id);
+      fill(tabs[current].dataset.format, { flash: false });
+      langHooks.push(() => fill(tabs[current].dataset.format, { flash: false }));
+    }
     tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
-    pgm.querySelector('[role="tablist"]').addEventListener('keydown', (e) => {
+    tablist.addEventListener('keydown', (e) => {
       const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       if (!step) return;
       e.preventDefault();
@@ -329,19 +469,20 @@
   }
 
   /* ---------------- Mobile sticky enroll bar ---------------- */
-  if (enrollBar && pgm) {
+  if (enrollBar && pgm && !pgm.hidden) {
     let inProgram = false;
     let ctaVisible = false;
     const sync = () => {
-      const on = inProgram && !ctaVisible && !(dialog && dialog.open);
+      const on = inProgram && !ctaVisible && !currentSoon && !(dialog && dialog.open);
       enrollBar.classList.toggle('is-on', on);
       if (on) { enrollBar.removeAttribute('inert'); enrollBar.removeAttribute('aria-hidden'); }
       else { enrollBar.setAttribute('inert', ''); enrollBar.setAttribute('aria-hidden', 'true'); }
     };
+    enrollBar.addEventListener('wm:sync', sync);
     new IntersectionObserver(([en]) => { inProgram = en.isIntersecting; sync(); }, { rootMargin: '0px 0px -30% 0px' })
       .observe(document.getElementById('program'));
     new IntersectionObserver(([en]) => { ctaVisible = en.isIntersecting; sync(); })
-      .observe(pgm.querySelector('[data-pgm-enroll]'));
+      .observe(pgm.querySelector('.pgm__cta'));
     if (dialog) { dialog.addEventListener('close', sync); }
     document.querySelectorAll('[data-enroll]').forEach((b) => b.addEventListener('click', () => setTimeout(sync, 0)));
   }
@@ -370,10 +511,11 @@
         ['tattoo', 'No tattoos', 'None visible'], ['visa', 'UAE visa', 'Must be eligible'],
       ],
     },
+    { name: 'Vietjet Air', code: 'VJ', region: 'asia', status: 'watch', base: 'Based in Ho Chi Minh City, Vietnam', note: 'Cabin crew recruitment days are posted on the careers site.', url: 'https://careers.vietjetair.com/' },
+    { name: 'flydubai', code: 'FZ', region: 'me', status: 'watch', base: 'Based in Dubai, UAE', note: 'Cabin crew open days are announced on the careers site.', url: 'https://careers.flydubai.com/' },
+    { name: 'AirAsia', code: 'AK', region: 'asia', status: 'watch', base: 'Bases across Southeast Asia', note: 'Walk-in interviews are announced on the careers site.', url: 'https://careers.airasia.com/' },
     { name: 'Qatar Airways', code: 'QR', region: 'me', status: 'watch', base: 'Based in Doha, Qatar', note: 'Open days are announced on the careers portal.', url: 'https://careers.qatarairways.com/' },
     { name: 'Etihad Airways', code: 'EY', region: 'me', status: 'watch', base: 'Based in Abu Dhabi, UAE', note: 'Recruitment events are posted on the careers site.', url: 'https://careers.etihad.com/' },
-    { name: 'Singapore Airlines', code: 'SQ', region: 'asia', status: 'watch', base: 'Based in Singapore', note: 'Watch for recruitment drives in the region.', url: 'https://www.singaporeair.com/en_UK/sg/careers/' },
-    { name: 'AirAsia', code: 'AK', region: 'asia', status: 'watch', base: 'Bases across Southeast Asia', note: 'Walk-in interviews are announced on the careers site.', url: 'https://careers.airasia.com/' },
     { name: 'Cathay Pacific', code: 'CX', region: 'asia', status: 'watch', base: 'Based in Hong Kong', note: 'Online applications open periodically.', url: 'https://careers.cathaypacific.com/' },
   ];
 
@@ -458,14 +600,21 @@
 
     jobsRoot.innerHTML = `
       ${live.length ? `<section class="jobs-group" data-group aria-label="Recruiting now">
-        <div class="jobs-group__head jobs-group__head--live"><h3>Recruiting now</h3><span data-group-count>${live.length}</span></div>
+        <div class="jobs-group__head jobs-group__head--live"><h3 data-ui="liveHead">${esc(ui().liveHead)}</h3><span data-group-count>${live.length}</span></div>
         <ul class="live">${live.map(liveCard).join('')}</ul>
       </section>` : ''}
       ${rest.length ? `<section class="jobs-group" data-group aria-label="Watchlist">
-        <div class="jobs-group__head"><h3>Watchlist: no open days yet</h3><span data-group-count>${rest.length}</span></div>
+        <div class="jobs-group__head"><h3 data-ui="watchHead">${esc(ui().watchHead)}</h3><span data-group-count>${rest.length}</span></div>
         <ul class="watch">${rest.map(watchRow).join('')}</ul>
       </section>` : ''}
-      <p class="jobs-empty" data-jobs-empty hidden>No airlines match this filter right now. <a href="https://t.me/wingmakerkh" target="_blank" rel="noopener">Get vacancy alerts on Telegram</a> and we'll let you know.</p>`;
+      <p class="jobs-empty" data-jobs-empty hidden></p>`;
+    const emptyEl = jobsRoot.querySelector('[data-jobs-empty]');
+    const relabelJobs = () => {
+      const t = ui();
+      jobsRoot.querySelectorAll('[data-ui]').forEach((el) => { el.textContent = t[el.dataset.ui]; });
+      emptyEl.innerHTML = `${esc(t.empty)} <a href="https://t.me/wingmakerkh" target="_blank" rel="noopener">${esc(t.emptyLink)}</a>${esc(t.emptyTail)}`;
+    };
+    relabelJobs();
 
     // cursor-follow glow on live cards
     jobsRoot.addEventListener('pointermove', (e) => {
@@ -496,7 +645,7 @@
         g.querySelector('[data-group-count]').textContent = visible;
       });
       jobsRoot.querySelector('[data-jobs-empty]').hidden = shown > 0;
-      if (countEl) countEl.textContent = `${shown} airline${shown === 1 ? '' : 's'}`;
+      if (countEl) countEl.textContent = ui().count(shown);
     };
     const setFilter = (f, btn) => {
       if (f === activeFilter) return;
@@ -508,29 +657,41 @@
     };
     buttons.forEach((b) => b.addEventListener('click', () => setFilter(b.dataset.filter, b)));
     apply('all');
+    langHooks.push(() => { relabelJobs(); apply(activeFilter); });
     const syncFilterPill = () => placePill(filterPill, buttons.find((b) => b.getAttribute('aria-pressed') === 'true'));
     syncFilterPill();
     window.addEventListener('resize', syncFilterPill);
     if (document.fonts) document.fonts.ready.then(syncFilterPill);
   }
 
-  // Next intake (Phnom Penh is UTC+7)
-  const START = new Date('2026-12-01T09:30:00+07:00');
-
-  /* ---------------- Earlybird offer (date-aware) ---------------- */
+  /* ---------------- Seats line under tuition (date from site-config.js) ---------------- */
   const offer = document.getElementById('offer');
-  if (offer) {
-    const now = Date.now();
-    const ebStart = new Date('2026-11-11T00:00:00+07:00');
-    const ebEnd = new Date('2026-11-21T00:00:00+07:00'); // through Nov 20
-    if (now < ebStart) {
-      offer.innerHTML = '<b>Earlybird: 10% off</b> for registrations from November 11 to 20.';
-    } else if (now < ebEnd) {
-      offer.innerHTML = '<b>Earlybird is on: 10% off</b> when you register by November 20.';
-    } else if (now < START) {
-      offer.innerHTML = '<b>Earlybird has closed</b>, but seats are still open for the December 1 intake.';
-    }
-  }
+  const renderOffer = () => {
+    if (!offer) return;
+    const start = INTAKE.date ? new Date(`${INTAKE.date}T13:30:00+07:00`) : null; // Phnom Penh is UTC+7
+    offer.innerHTML = start && Date.now() < start ? ui().seats(esc(fmtDate(INTAKE.date))) : '';
+    offer.hidden = !offer.innerHTML;
+  };
+  renderOffer();
+
+  /* ---------------- Language switch ---------------- */
+  const langBtns = [...document.querySelectorAll('[data-lang]')];
+  const setLang = (next) => {
+    if (next === lang) return;
+    lang = next;
+    try { localStorage.setItem('wm-lang', next); } catch (e) { /* storage blocked */ }
+    if (dialog && dialog.open) dialog.close();
+    langBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    applyText();
+    renderIntake();
+    renderOffer();
+    langHooks.forEach((fn) => fn());
+    window.dispatchEvent(new Event('resize')); // re-measure nav bubble and switch pills for the new text widths
+  };
+  langBtns.forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    b.addEventListener('click', () => setLang(b.dataset.lang));
+  });
 
   /* ---------------- Count-up stat ---------------- */
   const counters = document.querySelectorAll('[data-count]');
