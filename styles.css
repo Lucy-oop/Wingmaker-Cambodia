@@ -1038,3 +1038,19 @@ html[lang="km"] .nav__link { font-size: .9rem; }
   .lang { margin-right: 6px; }
   .lang button { padding: 6px 8px; font-size: .74rem; }
 }
+
+/* ---------------- Team extras: family banner + support card ---------------- */
+.team-extra { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 20px; margin-top: clamp(28px, 4vw, 48px); align-items: stretch; }
+.team-family { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); background: var(--sky); min-height: 320px; }
+.team-family img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.team-family figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 2px; padding: 56px 22px 18px; color: #fff; background: linear-gradient(to top, rgba(13,34,87,.82), rgba(13,34,87,0)); }
+.team-family figcaption b { font: 800 1.1rem/1.3 var(--font-head); }
+.team-family figcaption span { font-size: .92rem; opacity: .92; }
+.support { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); background: var(--cyan-soft); min-height: 360px; isolation: isolate; }
+.support__photo { position: absolute; inset: 0; }
+.support__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+.support__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 72px 22px 20px; color: #fff; background: linear-gradient(to top, rgba(13,34,87,.88) 0%, rgba(13,34,87,.55) 55%, rgba(13,34,87,0) 100%); }
+.support__label { margin: 0 0 6px; font: 800 .7rem/1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan-soft); }
+.support__name { margin: 0; font-size: 1.4rem; line-height: 1.2; color: #fff; }
+.support__role { margin: 2px 0 0; font-size: .95rem; font-weight: 600; color: rgba(255,255,255,.92); }
+@media (max-width: 860px) { .team-extra { grid-template-columns: 1fr; } .team-family { min-height: 0; aspect-ratio: 3 / 2; } .support { min-height: 0; aspect-ratio: 4 / 4.2; max-width: 460px; } }
