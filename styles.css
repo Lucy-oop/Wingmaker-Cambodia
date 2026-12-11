@@ -1098,3 +1098,11 @@ html[lang="km"] .nav__link { font-size: .9rem; }
 .partner__logo--img { aspect-ratio: 1.1 / 1; background: #6c8198; }
 .partner__logo--img img { object-fit: cover; transform: scale(1.06); }
 @media (max-width: 420px) { .partner__logo--img { aspect-ratio: 1.1 / 1; } }
+
+/* partner cards v3: portrait artwork (logo + brand-cyan name strip) fills the card */
+.partners { grid-template-columns: 1fr 1fr !important; gap: 14px; }
+.partner { padding: 10px 10px 14px; gap: 10px; align-items: stretch; }
+.partner__logo--img { aspect-ratio: 600 / 880; height: auto; border-radius: 14px; background: #6c8198; }
+.partner__logo--img img { object-fit: cover; transform: none; filter: none; }
+.partner small { margin: 0; text-align: center; font-weight: 600; color: var(--muted); }
+@media (max-width: 420px) { .partners { gap: 10px; } .partner { padding: 8px 8px 12px; border-radius: 16px; } .partner small { font-size: .78rem; } }
