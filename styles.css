@@ -1054,3 +1054,42 @@ html[lang="km"] .nav__link { font-size: .9rem; }
 .support__name { margin: 0; font-size: 1.4rem; line-height: 1.2; color: #fff; }
 .support__role { margin: 2px 0 0; font-size: .95rem; font-weight: 600; color: rgba(255,255,255,.92); }
 @media (max-width: 860px) { .team-extra { grid-template-columns: 1fr; } .team-family { min-height: 0; aspect-ratio: 3 / 2; } .support { min-height: 0; aspect-ratio: 4 / 4.2; max-width: 460px; } }
+
+/* ---------------- Recruiting card: light brand-cyan theme (was dark navy) ---------------- */
+.job-card { background: linear-gradient(160deg, #E4F8FB 0%, var(--cyan-soft) 100%); color: var(--navy-900); border: 1px solid rgba(5,195,221,.35); box-shadow: 0 1px 2px rgba(11,23,56,.05), 0 30px 60px -36px rgba(0,116,133,.55); }
+.job-card::before { background: var(--cyan); opacity: .22; }
+.job-card::after { background: radial-gradient(480px circle at var(--mx) var(--my), rgba(255,255,255,.55), transparent 60%); }
+.job-card .job__logo { background: #fff; border-color: rgba(5,195,221,.6); color: var(--cyan-ink); }
+.job-card .job__name { color: var(--navy-900); }
+.job-card .job__base, .job-card .job__sub, .job-card .job__checked, .job-card .date-city small { color: var(--muted); }
+.job-card .job__role { color: var(--navy); }
+.job-card .job__role b, .job-card .date-city { color: var(--navy-900); }
+.job-card .status--open { background: #fff; color: var(--teal-900); border-color: rgba(5,195,221,.7); }
+.job-card .status--upcoming { background: #fff; color: var(--navy); border-color: var(--navy); }
+.job-card__side { border-left-color: rgba(13,34,87,.12); }
+.job-card .dates li { background: rgba(255,255,255,.7); }
+.job-card .dates li:hover { background: #fff; }
+.job-card .date-tile { background: var(--navy-900); color: #fff; }
+.job-card .date-tile small { color: var(--cyan); }
+.job-card .rel { background: rgba(5,195,221,.2); color: var(--teal-900); }
+.job-card .rel--soon { background: var(--cyan); color: var(--navy-900); }
+.job-card .dates li.is-past { opacity: .6; }
+.job-card .dates li.is-past .date-city { text-decoration-color: rgba(13,34,87,.4); }
+.job-card .dates li.is-past .rel { background: rgba(13,34,87,.06); color: var(--muted); }
+.job-card .req-chips li { background: rgba(255,255,255,.75); border-color: rgba(13,34,87,.12); color: var(--navy); }
+.job-card .req-chips b { color: var(--navy-900); }
+.job-card .more summary { color: var(--cyan-ink); }
+.job-card .btn--ghost-light { border-color: rgba(13,34,87,.3); color: var(--navy-900); }
+.job-card .btn--ghost-light:hover { border-color: var(--cyan-ink); color: var(--cyan-ink); }
+@media (max-width: 960px) { .job-card__side { border-top-color: rgba(13,34,87,.12); } }
+
+/* ---------------- Partner logos: bigger, always rendered, no percentage-height tricks ---------------- */
+.partner__logo--img { position: relative; height: auto; aspect-ratio: 5 / 4; }
+.partner__logo--img img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; filter: contrast(1.1) brightness(1.06); }
+@media (max-width: 420px) { .partner__logo--img { aspect-ratio: 4 / 3; } }
+.job-card .reqs__list li { background: rgba(255,255,255,.7); }
+.job-card .reqs__list li:hover { background: #fff; }
+.job-card .reqs__list b { color: var(--navy-900); }
+.job-card .reqs__list span:not(.reqs__ico) { color: var(--muted); }
+.job-card .reqs__ico { background: #fff; }
+.job-card .reqs__ico svg { stroke: var(--cyan-ink); }
