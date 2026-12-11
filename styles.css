@@ -404,7 +404,7 @@ p { margin: 0; }
 .spot__photo { position: relative; min-height: 460px; overflow: hidden; background: linear-gradient(160deg, var(--cyan-soft) 0%, var(--cyan) 100%); isolation: isolate; }
 .spot__photo::before { content: ""; position: absolute; width: 50%; height: 170%; right: -10%; top: -35%; background: rgba(255,255,255,.3); transform: rotate(32deg); z-index: -1; }
 .spot__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
-.spot__photo--pad img { top: 5%; height: 95%; object-position: 50% 0; }
+.spot__photo--pad img { top: 0; height: 100%; object-position: 50% 0; }
 .spot__badge { position: absolute; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 10px; padding: 10px 18px 10px 14px; border-radius: 18px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 14px 30px -14px rgba(1,116,133,.6); }
 .spot__badge b { font: 800 2.2rem/1 var(--font-head); color: var(--cyan-ink); font-variant-numeric: tabular-nums; min-width: 1.25em; }
 .spot__badge span { font: 700 .7rem/1.25 var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: var(--teal-900); }
