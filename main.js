@@ -194,7 +194,7 @@
   /* ---------------- Enrollment forms (Google Forms) ----------------
      Form links are set in site-config.js (enrollForms). While a link is empty,
      the popup offers Telegram / WhatsApp / phone instead. */
-  const WA_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
+  const WA_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2C6.5 2 2 6.2 2 11.5c0 2.9 1.3 5.4 3.4 7.1V22l3.1-1.7c.8.2 1.6.3 2.5.3 5.5 0 10-4.2 10-9.5S17.5 2 12 2zm1 12.7-2.5-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7-5.4 5.7z"/></svg>';
   const TG_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3z"/></svg>';
 
   // the main "Enroll now" button points at the first program that is open
@@ -232,7 +232,7 @@
         `<h3>${esc(t.dlgSoonTitle)}</h3><p>${esc(t.dlgSoonText)}</p>` +
         '<div class="enroll__actions">' +
         `<a class="btn btn--primary" href="https://t.me/wingmakerkh" target="_blank" rel="noopener">${TG_ICON}${esc(t.telegram)}</a>` +
-        `<a class="btn btn--wa" href="https://wa.me/855964416322" target="_blank" rel="noopener">${WA_ICON}${esc(t.whatsapp)}</a>` +
+        `<a class="btn btn--wa" href="https://m.me/wingmakercambodia" target="_blank" rel="noopener">${WA_ICON}${esc(t.whatsapp)}</a>` +
         `<a class="btn btn--navy" href="tel:+855964416322">${esc(t.call)}</a>` +
         '</div></div>';
     }

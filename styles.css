@@ -187,7 +187,7 @@ p { margin: 0; }
   color: #fff; background: var(--navy-900);
 }
 .hero__media { position: absolute; inset: 0; z-index: -3; overflow: hidden; }
-.hero__bg { width: 100%; height: 100%; object-fit: cover; object-position: 66% 30%; transform-origin: 65% 30%; animation: kenburns 26s ease-in-out infinite alternate; }
+.hero__bg { width: 100%; height: 100%; object-fit: cover; object-position: 66% 0%; transform-origin: 65% 20%; animation: kenburns 26s ease-in-out infinite alternate; }
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.09); } }
 .hero__flight { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .hero__trail { fill: none; stroke: url(#trailFade); stroke-width: 2; stroke-dasharray: 3 10; stroke-linecap: round; }
@@ -219,7 +219,7 @@ p { margin: 0; }
 @media (min-width: 961px) {
   .hero { background: linear-gradient(180deg, #6FB5FB 0%, #89C3FC 30%, #A3D0FC 55%, #DCEBFC 100%); }
   .hero__media { left: 36%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20%); mask-image: linear-gradient(90deg, transparent 0, #000 20%); }
-  .hero__bg { object-position: 50% 22%; transform-origin: 55% 30%; }
+  .hero__bg { object-position: 47% 0%; transform-origin: 50% 20%; }
 }
 
 
@@ -237,7 +237,7 @@ p { margin: 0; }
   /* stacked: photo on top, copy below on a soft brand tint (no type over the crew member) */
   .hero { background: var(--cyan-soft); padding-top: calc(min(62svh, 120vw) - 40px); }
   .hero__media { bottom: auto; height: min(62svh, 120vw); -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
-  .hero__bg { object-position: 50% 18%; }
+  .hero__bg { object-position: 47% 0%; }
   .hero__inner { padding-top: 0; }
   .hero__title, .hero__lead { text-shadow: none; }
   .hero__title em::after { background: #fff; }
@@ -993,9 +993,9 @@ html[lang="km"] .nav__link { font-size: .9rem; }
 .pgm__notice svg { flex: none; width: 20px; height: 20px; margin-top: 2px; fill: none; stroke: var(--cyan-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .pgm__notice[hidden] { display: none; }
 
-/* WhatsApp buttons */
-.btn--wa { background: #25D366; color: #06331B; box-shadow: 0 8px 24px -12px rgba(37,211,102,.9); }
-.btn--wa:hover { background: #3BE07A; }
+/* Messenger buttons */
+.btn--wa { background: #0084FF; color: #fff; box-shadow: 0 8px 24px -12px rgba(0,132,255,.9); }
+.btn--wa:hover { background: #2A99FF; }
 
 /* =========================================================
    ACTIVITIES — photo gallery
