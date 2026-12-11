@@ -1093,3 +1093,8 @@ html[lang="km"] .nav__link { font-size: .9rem; }
 .job-card .reqs__list span:not(.reqs__ico) { color: var(--muted); }
 .job-card .reqs__ico { background: #fff; }
 .job-card .reqs__ico svg { stroke: var(--cyan-ink); }
+
+/* partner logos v2: image fills the tile edge to edge (no side bands), edge seams cropped away */
+.partner__logo--img { aspect-ratio: 1.1 / 1; background: #6c8198; }
+.partner__logo--img img { object-fit: cover; transform: scale(1.06); }
+@media (max-width: 420px) { .partner__logo--img { aspect-ratio: 1.1 / 1; } }
