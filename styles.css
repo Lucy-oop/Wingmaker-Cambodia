@@ -1106,3 +1106,10 @@ html[lang="km"] .nav__link { font-size: .9rem; }
 .partner__logo--img img { object-fit: cover; transform: none; filter: none; }
 .partner small { margin: 0; text-align: center; font-weight: 600; color: var(--muted); }
 @media (max-width: 420px) { .partners { gap: 10px; } .partner { padding: 8px 8px 12px; border-radius: 16px; } .partner small { font-size: .78rem; } }
+
+/* partner cards v4: sharp logo tile (portrait-ish) + visible name underneath */
+.partner__logo--img { aspect-ratio: 941 / 1056; }
+.partner { padding: 12px 12px 18px; }
+.partner b, .partner small { text-align: left; }
+.partner small { font-weight: 400; }
+@media (max-width: 420px) { .partner { padding: 8px 8px 14px; } .partner b { font-size: .92rem; } }
