@@ -1151,3 +1151,15 @@ html[lang="km"] .nav__link { font-size: .9rem; }
   .enroll__empty { overflow: auto; }
   .enroll__bar { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
 }
+
+/* team extras: Liza + Derek side by side */
+.team-extra { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr); }
+.support-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.support-pair .support { max-width: none; }
+.support--derek img, .support-pair .support:nth-child(2) .support__photo img { object-position: 50% 18%; }
+@media (max-width: 860px) {
+  .team-extra { grid-template-columns: 1fr; }
+  .support-pair { gap: 14px; }
+  .support-pair .support { aspect-ratio: 3 / 4; max-width: none; }
+}
+@media (max-width: 420px) { .support__body { padding: 56px 14px 14px; } .support__name { font-size: 1.15rem; } .support__role { font-size: .8rem; } }
