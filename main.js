@@ -266,7 +266,7 @@
         desc: 'An intensive classroom-based training program that focuses on practical skills, professional presentation and real-life airline recruitment simulations.',
         facts: {
           format: 'Face-to-face classroom training',
-          duration: '5–10 weeks (suggested)',
+          duration: '5 weeks',
           type: 'Instructor-led lessons and practical workshops',
           materials: 'Printed notes, worksheets and training activities',
         },
@@ -289,7 +289,7 @@
         desc: 'កម្មវិធីបណ្តុះបណ្តាលយ៉ាងយកចិត្តទុកដាក់ក្នុងថ្នាក់រៀន ដែលផ្តោតលើជំនាញអនុវត្ត ការបង្ហាញខ្លួនប្រកបដោយវិជ្ជាជីវៈ និងការក្លែងធ្វើការជ្រើសរើសបុគ្គលិករបស់ក្រុមហ៊ុនអាកាសចរណ៍ដូចការពិត។',
         facts: {
           format: 'ការបណ្តុះបណ្តាលផ្ទាល់ក្នុងថ្នាក់រៀន',
-          duration: '៥–១០ សប្តាហ៍ (ណែនាំ)',
+          duration: '៥ សប្តាហ៍',
           type: 'មេរៀនដឹកនាំដោយគ្រូ និងសិក្ខាសាលាអនុវត្ត',
           materials: 'ឯកសារបោះពុម្ព សន្លឹកកិច្ចការ និងសកម្មភាពហ្វឹកហាត់',
         },
@@ -314,7 +314,7 @@
         desc: 'A flexible online training program for aspiring cabin crew candidates who want to prepare for airline recruitment from home.',
         facts: {
           format: 'Online classes via Zoom / Google Meet',
-          duration: '5–10 weeks (suggested)',
+          duration: '5 weeks',
           type: 'Live online sessions and recorded lessons',
           materials: 'Digital notes, worksheets and practice exercises',
         },
@@ -337,7 +337,7 @@
         desc: 'កម្មវិធីបណ្តុះបណ្តាលអនឡាញដែលអាចបត់បែនបាន សម្រាប់បេក្ខជនដែលចង់ត្រៀមខ្លួនសម្រាប់ការជ្រើសរើសបុគ្គលិករបស់ក្រុមហ៊ុនអាកាសចរណ៍ពីផ្ទះ។',
         facts: {
           format: 'ថ្នាក់អនឡាញតាម Zoom / Google Meet',
-          duration: '៥–១០ សប្តាហ៍ (ណែនាំ)',
+          duration: '៥ សប្តាហ៍',
           type: 'វគ្គផ្ទាល់តាមអនឡាញ និងមេរៀនថតទុក',
           materials: 'ឯកសារឌីជីថល សន្លឹកកិច្ចការ និងលំហាត់អនុវត្ត',
         },
@@ -516,6 +516,7 @@
     { name: 'AirAsia', code: 'AK', region: 'asia', status: 'watch', base: 'Bases across Southeast Asia', note: 'Walk-in interviews are announced on the careers site.', url: 'https://careers.airasia.com/' },
     { name: 'Qatar Airways', code: 'QR', region: 'me', status: 'watch', base: 'Based in Doha, Qatar', note: 'Open days are announced on the careers portal.', url: 'https://careers.qatarairways.com/' },
     { name: 'Etihad Airways', code: 'EY', region: 'me', status: 'watch', base: 'Based in Abu Dhabi, UAE', note: 'Recruitment events are posted on the careers site.', url: 'https://careers.etihad.com/' },
+    { name: 'Riyadh Air', code: 'RX', region: 'me', status: 'watch', base: 'Based in Riyadh, Saudi Arabia', note: 'Cabin crew recruitment events are announced on the careers site.', url: 'https://www.riyadhair.com/en/careers/cabin-crew' },
     { name: 'Cathay Pacific', code: 'CX', region: 'asia', status: 'watch', base: 'Based in Hong Kong', note: 'Online applications open periodically.', url: 'https://careers.cathaypacific.com/' },
   ];
 
