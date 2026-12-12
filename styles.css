@@ -108,8 +108,8 @@ p { margin: 0; }
 .nav.is-scrolled .nav__progress { opacity: 1; }
 
 .nav__logo { display: flex; align-items: center; gap: 10px; padding: 10px 0; text-decoration: none; flex: none; }
-.nav__logo img { width: 142px; height: auto; }
-.nav__logo-sub { font: 800 .72rem/1 var(--font-label); letter-spacing: .2em; text-transform: uppercase; color: var(--navy); padding-left: 10px; border-left: 1px solid rgba(21,40,92,.35); }
+.nav__logo img { width: 142px; height: auto; filter: brightness(0); } /* logo rendered solid black */
+.nav__logo-sub { font: 800 .72rem/1 var(--font-label); letter-spacing: .2em; text-transform: uppercase; color: #000; padding-left: 10px; border-left: 1px solid rgba(0,0,0,.35); }
 
 .nav__links { position: relative; display: flex; align-items: center; gap: 2px; }
 .nav__link { position: relative; z-index: 1; padding: 9px 14px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .93rem; color: var(--teal-900); transition: color .2s; }
