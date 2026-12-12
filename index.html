@@ -350,12 +350,20 @@
               <span class="crew-tab__avatar"><img src="assets/team-ian.webp" alt="" width="112" height="112"></span>
               <span class="crew-tab__text"><span class="crew-tab__name"><span class="crew-tab__full">Ian Davies</span><span class="crew-tab__first" aria-hidden="true">Ian</span></span><span class="crew-tab__role" data-i18n="team.tab.trainer">Trainer</span></span>
             </button>
+            <button class="crew-tab" type="button" role="tab" id="tab-derek" aria-controls="spot-derek" aria-selected="false" tabindex="-1">
+              <span class="crew-tab__avatar"><img src="assets/team-derek.webp" alt="" width="112" height="112"></span>
+              <span class="crew-tab__text"><span class="crew-tab__name"><span class="crew-tab__full">Derek</span><span class="crew-tab__first" aria-hidden="true">Derek</span></span><span class="crew-tab__role" data-i18n="team.tab.creative">Creative</span></span>
+            </button>
+            <button class="crew-tab" type="button" role="tab" id="tab-liza" aria-controls="spot-liza" aria-selected="false" tabindex="-1">
+              <span class="crew-tab__avatar"><img src="assets/team-liza.webp" alt="" width="112" height="112"></span>
+              <span class="crew-tab__text"><span class="crew-tab__name"><span class="crew-tab__full">Liza</span><span class="crew-tab__first" aria-hidden="true">Liza</span></span><span class="crew-tab__role" data-i18n="team.tab.admin">Admin</span></span>
+            </button>
           </div>
 
           <div class="spotlight">
             <div class="spot-nav">
               <button class="spot-nav__btn" type="button" data-crew-prev aria-label="Previous trainer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <span class="spot-nav__count" aria-live="polite"><b data-crew-index>01</b> / 04</span>
+              <span class="spot-nav__count" aria-live="polite"><b data-crew-index>01</b> / 06</span>
               <button class="spot-nav__btn" type="button" data-crew-next aria-label="Next trainer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
           <article class="spot" role="tabpanel" id="spot-sein" aria-labelledby="tab-sein" tabindex="0">
@@ -432,6 +440,26 @@
               <div class="spot__spec"><span class="spot__spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><p data-i18n="team.ian.spec"><b>Specialty</b>Communication, teamwork &amp; leadership</p></div>
             </div>
           </article>
+          <article class="spot" role="tabpanel" id="spot-derek" aria-labelledby="tab-derek" tabindex="0" hidden>
+            <div class="spot__photo">
+              <img src="assets/team-derek.webp" alt="Derek" width="400" height="601" loading="lazy">
+            </div>
+            <div class="spot__body">
+              <p class="spot__role" data-i18n="team.derek.label">Creative team</p>
+              <h3 class="spot__name">Derek</h3>
+              <ul class="spot__chips" aria-label="Role"><li data-i18n="team.derek.role">Social Media &amp; Creative Management</li></ul>
+            </div>
+          </article>
+          <article class="spot" role="tabpanel" id="spot-liza" aria-labelledby="tab-liza" tabindex="0" hidden>
+            <div class="spot__photo">
+              <img src="assets/team-liza.webp" alt="Liza" width="600" height="746" loading="lazy">
+            </div>
+            <div class="spot__body">
+              <p class="spot__role" data-i18n="team.support.label">Student support</p>
+              <h3 class="spot__name">Liza</h3>
+              <ul class="spot__chips" aria-label="Role"><li data-i18n="team.support.role">Admin &amp; Customer Service Assistant</li></ul>
+            </div>
+          </article>
           </div>
         </div>
 
@@ -440,24 +468,6 @@
             <img src="assets/team-family.webp" alt="WingMaker founders, trainers and trainees together after a workshop" width="1600" height="1066" loading="lazy">
             <figcaption><b data-i18n="team.family.h">The WingMaker family</b><span data-i18n="team.family.p">Founders, trainers and trainees together at the Phnom Penh campus.</span></figcaption>
           </figure>
-          <div class="support-pair">
-          <aside class="support">
-            <div class="support__photo"><img src="assets/team-liza.webp" alt="Liza, Admin &amp; Customer Service Assistant" width="600" height="746" loading="lazy"></div>
-            <div class="support__body">
-              <p class="support__label" data-i18n="team.support.label">Student support</p>
-              <h3 class="support__name">Liza</h3>
-              <p class="support__role" data-i18n="team.support.role">Admin &amp; Customer Service Assistant</p>
-            </div>
-          </aside>
-          <aside class="support">
-            <div class="support__photo"><img src="assets/team-derek.webp" alt="Derek, Social Media &amp; Creative Management" width="400" height="601" loading="lazy"></div>
-            <div class="support__body">
-              <p class="support__label" data-i18n="team.derek.label">Creative team</p>
-              <h3 class="support__name">Derek</h3>
-              <p class="support__role" data-i18n="team.derek.role">Social Media &amp; Creative Management</p>
-            </div>
-          </aside>
-          </div>
         </div>
       </div>
     </section>
