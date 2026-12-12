@@ -86,6 +86,8 @@ window.I18N = {
     'team.tab.cofounder': 'សហស្ថាបនិក',
     'team.tab.recruit': 'ការជ្រើសរើស',
     'team.tab.trainer': 'គ្រូបង្វឹក',
+    'team.tab.creative': 'ច្នៃប្រឌិត',
+    'team.tab.admin': 'រដ្ឋបាល',
     'team.role.founder': 'ស្ថាបនិក និងគ្រូបង្វឹក',
     'team.role.cofounder': 'សហស្ថាបនិក និងគ្រូបង្វឹក',
     'team.role.recruit': 'ទីប្រឹក្សាជ្រើសរើសបុគ្គលិកអាកាសចរណ៍',
