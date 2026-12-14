@@ -50,7 +50,7 @@
   <header class="nav" id="nav">
     <div class="nav__inner wrap">
       <a href="#top" class="nav__logo" aria-label="WingMaker Cambodia home">
-        <img src="assets/logo-duo.png" alt="WingMaker" width="150" height="23">
+        <img src="assets/logo-nav.png" alt="WingMaker" width="150" height="23">
         <span class="nav__logo-sub">Cambodia</span>
       </a>
       <nav class="nav__links" id="navLinks" aria-label="Primary">
@@ -261,7 +261,7 @@
               <p class="pgm__desc" data-f="desc">An intensive classroom-based training program that focuses on practical skills, professional presentation and real-life airline recruitment simulations.</p>
               <dl class="pgm__facts">
                 <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M2 13l10 5 10-5"/></svg><span data-i18n="fact.format">Learning format</span></dt><dd data-f="format">Face-to-face classroom training</dd></div>
-                <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="fact.duration">Duration</span></dt><dd data-f="duration">5–10 weeks (suggested)</dd></div>
+                <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="fact.duration">Duration</span></dt><dd data-f="duration">5 weeks</dd></div>
                 <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 7.5-3.4"/></svg><span data-i18n="fact.type">Class type</span></dt><dd data-f="type">Instructor-led lessons and practical workshops</dd></div>
                 <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h6"/></svg><span data-i18n="fact.materials">Materials</span></dt><dd data-f="materials">Printed notes, worksheets and training activities</dd></div>
               </dl>
@@ -299,7 +299,7 @@
               <ul class="schedule">
                 <li><span class="schedule__day" data-i18n="sch.d1">Tue – Fri</span><span class="schedule__time">9:30 AM – 12:30 PM</span><span class="schedule__tag" data-i18n="sch.morning">Morning</span></li>
                 <li><span class="schedule__day" data-i18n="sch.d1">Tue – Fri</span><span class="schedule__time">1:30 PM – 4:30 PM</span><span class="schedule__tag" data-i18n="sch.afternoon">Afternoon</span></li>
-                <li><span class="schedule__day" data-i18n="sch.d2">Weekends</span><span class="schedule__time" data-i18n="sch.wk">Weekend classes available</span><span class="schedule__tag" data-i18n="sch.satsun">Sat / Sun</span></li>
+                <li><span class="schedule__day" data-i18n="sch.d2">Weekends</span><span class="schedule__time">9:30 AM – 4:30 PM</span><span class="schedule__tag" data-i18n="sch.satsun">Sat / Sun</span></li>
               </ul>
             </article>
             <article class="card card--media card--tall" data-reveal="clip">
@@ -350,12 +350,20 @@
               <span class="crew-tab__avatar"><img src="assets/team-ian.webp" alt="" width="112" height="112"></span>
               <span class="crew-tab__text"><span class="crew-tab__name"><span class="crew-tab__full">Ian Davies</span><span class="crew-tab__first" aria-hidden="true">Ian</span></span><span class="crew-tab__role" data-i18n="team.tab.trainer">Trainer</span></span>
             </button>
+            <button class="crew-tab" type="button" role="tab" id="tab-derek" aria-controls="spot-derek" aria-selected="false" tabindex="-1">
+              <span class="crew-tab__avatar"><img src="assets/team-derek.webp" alt="" width="112" height="112"></span>
+              <span class="crew-tab__text"><span class="crew-tab__name"><span class="crew-tab__full">Derek</span><span class="crew-tab__first" aria-hidden="true">Derek</span></span><span class="crew-tab__role" data-i18n="team.tab.creative">Creative</span></span>
+            </button>
+            <button class="crew-tab" type="button" role="tab" id="tab-liza" aria-controls="spot-liza" aria-selected="false" tabindex="-1">
+              <span class="crew-tab__avatar"><img src="assets/team-liza.webp" alt="" width="112" height="112"></span>
+              <span class="crew-tab__text"><span class="crew-tab__name"><span class="crew-tab__full">Lisa</span><span class="crew-tab__first" aria-hidden="true">Lisa</span></span><span class="crew-tab__role" data-i18n="team.tab.admin">Admin</span></span>
+            </button>
           </div>
 
           <div class="spotlight">
             <div class="spot-nav">
               <button class="spot-nav__btn" type="button" data-crew-prev aria-label="Previous trainer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <span class="spot-nav__count" aria-live="polite"><b data-crew-index>01</b> / 04</span>
+              <span class="spot-nav__count" aria-live="polite"><b data-crew-index>01</b> / 06</span>
               <button class="spot-nav__btn" type="button" data-crew-next aria-label="Next trainer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
           <article class="spot" role="tabpanel" id="spot-sein" aria-labelledby="tab-sein" tabindex="0">
@@ -392,7 +400,7 @@
                   <li data-i18n="team.su.c1">IATA-certified Crew Resource Management Instructor (Singapore)</li>
                   <li data-i18n="team.su.c2">Aircrew Safety &amp; Emergency Procedures instructor (UK)</li>
               </ul>
-              <div class="spot__spec"><span class="spot__spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><p data-i18n="team.su.spec"><b>Specialty</b>Training, development, customer service &amp; airline safety</p></div>
+              <div class="spot__spec"><span class="spot__spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><p data-i18n="team.su.spec"><b>Specialty</b>Training &amp; development, customer service &amp; airline safety</p></div>
             </div>
           </article>
           <article class="spot" role="tabpanel" id="spot-khaing" aria-labelledby="tab-khaing" tabindex="0" hidden>
@@ -415,7 +423,7 @@
             </div>
           </article>
           <article class="spot" role="tabpanel" id="spot-ian" aria-labelledby="tab-ian" tabindex="0" hidden>
-            <div class="spot__photo">
+            <div class="spot__photo spot__photo--full">
               <img src="assets/team-ian.webp" alt="Ian Davies" width="600" height="800" loading="lazy">
               <p class="spot__badge"><b data-count="20">20</b><span data-i18n="team.badge.training">+ years<br>training</span></p>
             </div>
@@ -432,6 +440,28 @@
               <div class="spot__spec"><span class="spot__spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><p data-i18n="team.ian.spec"><b>Specialty</b>Communication, teamwork &amp; leadership</p></div>
             </div>
           </article>
+          <article class="spot" role="tabpanel" id="spot-derek" aria-labelledby="tab-derek" tabindex="0" hidden>
+            <div class="spot__photo">
+              <img src="assets/team-derek.webp" alt="Derek" width="400" height="601" loading="lazy">
+            </div>
+            <div class="spot__body">
+              <p class="spot__role" data-i18n="team.derek.label">Creative team</p>
+              <h3 class="spot__name">Derek</h3>
+              <ul class="spot__chips" aria-label="Role"><li data-i18n="team.derek.role">Social Media &amp; Creative Management</li></ul>
+              <p class="spot__bio" data-i18n="team.derek.bio">Derek oversees WingMaker’s digital marketing, social media presence, brand communication, and promotional activities. He is responsible for developing engaging content, increasing brand awareness, and connecting WingMaker with aspiring cabin crew and hospitality professionals through various digital platforms.</p>
+            </div>
+          </article>
+          <article class="spot" role="tabpanel" id="spot-liza" aria-labelledby="tab-liza" tabindex="0" hidden>
+            <div class="spot__photo">
+              <img src="assets/team-liza.webp" alt="Lisa" width="600" height="746" loading="lazy">
+            </div>
+            <div class="spot__body">
+              <p class="spot__role" data-i18n="team.support.label">Student support</p>
+              <h3 class="spot__name">Lisa</h3>
+              <ul class="spot__chips" aria-label="Role"><li data-i18n="team.support.role">Admin &amp; Customer Service Assistant</li></ul>
+              <p class="spot__bio" data-i18n="team.liza.bio">Lisa oversees daily administrative activities, student enquiries, registration, and training coordination. She is dedicated to providing friendly and professional support, ensuring that every student receives a smooth and positive experience throughout their journey with WingMaker.</p>
+            </div>
+          </article>
           </div>
         </div>
 
@@ -440,14 +470,6 @@
             <img src="assets/team-family.webp" alt="WingMaker founders, trainers and trainees together after a workshop" width="1600" height="1066" loading="lazy">
             <figcaption><b data-i18n="team.family.h">The WingMaker family</b><span data-i18n="team.family.p">Founders, trainers and trainees together at the Phnom Penh campus.</span></figcaption>
           </figure>
-          <aside class="support">
-            <div class="support__photo"><img src="assets/team-liza.webp" alt="Liza, Admin &amp; Customer Service Assistant" width="600" height="746" loading="lazy"></div>
-            <div class="support__body">
-              <p class="support__label" data-i18n="team.support.label">Student support</p>
-              <h3 class="support__name">Liza</h3>
-              <p class="support__role" data-i18n="team.support.role">Admin &amp; Customer Service Assistant</p>
-            </div>
-          </aside>
         </div>
       </div>
     </section>
@@ -520,8 +542,8 @@
             <h3 class="path-card__title" data-i18n="path.h3">Walk into the assessment ready.</h3>
             <p class="path-card__lead" data-i18n="path.lead">Here's how WingMaker fits in between the airline's job post and your assessment day.</p>
             <ol class="path">
-              <li style="--ci:0" data-i18n="path.s1"><b>Apply on the airline's site</b><span>Apply directly with the airline. We never apply for you.</span></li>
-              <li style="--ci:1" class="path__us" data-i18n="path.s2"><b>Train with WingMaker</b><span>In class or online, 5–10 weeks of focused preparation.</span></li>
+              <li style="--ci:0" class="path__us" data-i18n="path.s1"><b>Train with WingMaker</b><span>In class or online, 5 weeks of focused preparation.</span></li>
+              <li style="--ci:1" data-i18n="path.s2"><b>Apply on the airline's site</b><span>Apply directly with the airline.</span></li>
               <li style="--ci:2" data-i18n="path.s3"><b>Attend ready</b><span>Interviews, group tasks and grooming, already practised.</span></li>
             </ol>
             <div class="path-card__actions">
@@ -642,7 +664,7 @@
   <footer class="footer">
     <div class="wrap footer__inner" data-reveal>
       <div class="footer__brand">
-        <img src="assets/logo-white.png" alt="WingMaker" width="170" height="26">
+        <img src="assets/logo-footer.png" alt="WingMaker" width="170" height="26">
         <p data-i18n="footer.tag">From Cambodia, to the World.</p>
       </div>
       <ul class="social" aria-label="Social media">
