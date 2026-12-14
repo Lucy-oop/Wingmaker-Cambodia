@@ -3,16 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WingMaker Cambodia — Cabin Crew Career Coaching</title>
-  <meta name="description" content="WingMaker Cambodia prepares talented Cambodian youths for international cabin crew and hospitality careers, with coaching from aviation professionals with 20+ years of international aviation experience, including 5-star airlines. From Cambodia, to the World.">
+  <title>Cabin Crew Training in Phnom Penh | WingMaker Cambodia</title>
+  <meta name="description" content="Cabin crew interview and assessment training in Phnom Penh, in class or online, led by aviation professionals with 20+ years of international airline experience.">
+  <link rel="canonical" href="https://wingmaker-kh.com/">
   <meta name="theme-color" content="#05C3DD">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WingMaker Cambodia">
+  <meta property="og:url" content="https://wingmaker-kh.com/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="km_KH">
   <meta property="og:title" content="WingMaker Cambodia — From Cambodia, to the World.">
   <meta property="og:description" content="Online and in-class Cabin Crew Preparation Programs in Phnom Penh. Next intake December 15, 2026.">
-  <meta property="og:image" content="assets/hero-final.webp">
+  <meta property="og:image" content="https://wingmaker-kh.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two cabin crew in navy uniforms in front of an airliner">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- CMS: start loading the content staff saved at /admin as early as possible (cms.js applies it) -->
+  <script src="cms-config.js"></script>
+  <script>
+    (function () {
+      var c = window.CMS_CONFIG || {};
+      if (!c.url || !c.key) return;
+      // keep the page blank until cms.js has put the saved content in place (no flash of the built-in text).
+      // Returning visitors: a few milliseconds, from this browser's copy. First visit: at most 1.8 s.
+      document.documentElement.className += ' cms-wait';
+      var headers = { apikey: c.key };
+      if (c.key.indexOf('eyJ') === 0) headers.Authorization = 'Bearer ' + c.key;
+      window.__cmsFetch = fetch(c.url.replace(/\/+$/, '') + '/rest/v1/site_content?select=key,value', { headers: headers })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('CMS ' + r.status)); });
+      window.__cmsFetch.catch(function () {});
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,20 +86,21 @@
         <a href="#team" class="nav__link" data-i18n="nav.team">Team</a>
         <a href="#activity" class="nav__link" data-i18n="nav.activity">Activities</a>
         <a href="#recruitment" class="nav__link" data-i18n="nav.jobs">Airline jobs</a>
+        <a href="blog/" class="nav__link" data-i18n="nav.blog" data-blog-link hidden>Blog</a><!-- shown by the publish step when there are posts -->
         <a href="#contact" class="nav__link" data-i18n="nav.contact">Contact</a>
         <a href="#consult" class="btn btn--primary btn--sm nav__cta"><span data-i18n="nav.cta">Free consultation</span>
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <div class="nav__quick">
-          <a href="https://t.me/wingmakerkh" target="_blank" rel="noopener">
+          <a href="https://t.me/wingmakerkh" data-contact="telegram" target="_blank" rel="noopener">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3z" fill="currentColor" stroke="none"/></svg>
             Telegram
           </a>
-          <a href="https://m.me/wingmakercambodia" target="_blank" rel="noopener">
+          <a href="https://m.me/wingmakercambodia" data-contact="messenger" target="_blank" rel="noopener">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2C6.5 2 2 6.2 2 11.5c0 2.9 1.3 5.4 3.4 7.1V22l3.1-1.7c.8.2 1.6.3 2.5.3 5.5 0 10-4.2 10-9.5S17.5 2 12 2zm1 12.7-2.5-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7-5.4 5.7z"/></svg>
             Messenger
           </a>
-          <a href="tel:+855964416322">
+          <a href="tel:+855964416322" data-contact="phone">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
             <span data-i18n="nav.call">Call us</span>
           </a>
@@ -120,8 +147,9 @@
 
       <div class="wrap hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Cabin Crew &amp; Hospitality Career Coaching &amp; Consultancy</span></p>
-          <h1 class="hero__title" aria-label="From Cambodia, to the World.">
+          <!-- the eyebrow line is part of the h1 so the page heading says what WingMaker does, not only the slogan -->
+          <h1 class="hero__title" aria-label="Cabin Crew &amp; Hospitality Career Coaching &amp; Consultancy From Cambodia, to the World.">
+            <span class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Cabin Crew &amp; Hospitality Career Coaching &amp; Consultancy</span></span>
             <span class="roll" data-roll data-i18n="hero.title1">From Cambodia,</span>
             <span class="roll" data-roll data-i18n="hero.title2">to the <em>World.</em></span>
           </h1>
@@ -222,7 +250,7 @@
 
           <div class="about__cta">
             <a href="#consult" class="btn btn--navy" data-i18n="about.book">Book a free consultation</a>
-            <a href="https://t.me/wingmakerkh" target="_blank" rel="noopener" data-i18n="about.tg">or message us on Telegram</a>
+            <a href="https://t.me/wingmakerkh" data-contact="telegram" target="_blank" rel="noopener" data-i18n="about.tg">or message us on Telegram</a>
           </div>
         </div>
       </div>
@@ -238,8 +266,8 @@
           <p class="intake-note"><i></i><span data-cfg="note">Next intake starts 15 December 2026 · Limited seats</span></p>
         </header>
 
-        <!-- Format switcher + one program panel. Content for both formats lives in PROGRAMS (main.js);
-             which programs show, and whether they are open, is set in site-config.js. -->
+        <!-- Format switcher + one program panel. The text for both programs, which of them show and whether
+             they are open comes from the CMS (/admin), with content-defaults.js as the fallback. -->
         <div class="pgm" data-pgm data-reveal>
           <div class="pgm__switch" role="tablist" aria-label="Choose a program format">
             <span class="pgm__pill" aria-hidden="true"></span>
@@ -273,8 +301,8 @@
                 <a href="#consult" class="btn btn--primary" data-enroll="offline" data-pgm-enroll><span data-f="cta">Enroll in the in-class program</span>
                   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
-                <a href="https://t.me/wingmakerkh" class="btn btn--primary" target="_blank" rel="noopener" data-pgm-notify hidden><span data-i18n="pgm.notify">Notify me on Telegram</span></a>
-                <a href="https://t.me/wingmakerkh" class="pgm__ask" target="_blank" rel="noopener" data-i18n="pgm.ask">Ask a question</a>
+                <a href="https://t.me/wingmakerkh" data-contact="telegram" class="btn btn--primary" target="_blank" rel="noopener" data-pgm-notify hidden><span data-i18n="pgm.notify">Notify me on Telegram</span></a>
+                <a href="https://t.me/wingmakerkh" data-contact="telegram" class="pgm__ask" target="_blank" rel="noopener" data-i18n="pgm.ask">Ask a question</a>
               </div>
             </div>
 
@@ -296,11 +324,7 @@
             <article class="card" data-reveal>
               <p class="kicker" data-i18n="sch.kicker">Class schedule</p>
               <h3 data-i18n="sch.h3">Pick the time that fits your life.</h3>
-              <ul class="schedule">
-                <li><span class="schedule__day" data-i18n="sch.d1">Tue – Fri</span><span class="schedule__time">9:30 AM – 12:30 PM</span><span class="schedule__tag" data-i18n="sch.morning">Morning</span></li>
-                <li><span class="schedule__day" data-i18n="sch.d1">Tue – Fri</span><span class="schedule__time">1:30 PM – 4:30 PM</span><span class="schedule__tag" data-i18n="sch.afternoon">Afternoon</span></li>
-                <li><span class="schedule__day" data-i18n="sch.d2">Weekends</span><span class="schedule__time">9:30 AM – 4:30 PM</span><span class="schedule__tag" data-i18n="sch.satsun">Sat / Sun</span></li>
-              </ul>
+              <ul class="schedule" data-schedule></ul><!-- rows: cms.js -->
             </article>
             <article class="card card--media card--tall" data-reveal="clip">
               <img src="assets/flatlay.webp" alt="Passport, silk scarf, notebook and model airplane laid out on a white table" loading="lazy">
@@ -310,13 +334,13 @@
             <article class="card card--cyan" data-reveal>
               <p class="kicker kicker--ink" data-i18n="fee.kicker">Tuition</p>
               <h3 data-i18n="fee.h3">Ask us directly.</h3>
-              <a class="card__phone" href="tel:+855964416322">
+              <a class="card__phone" href="tel:+855964416322" data-contact="phone">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-                +855 96 441 6322
+                <span data-contact-text="phone">+855 96 441 6322</span>
               </a>
               <p data-i18n="fee.p">Tuition isn't listed publicly. Message or call us and we'll walk you through the fees.</p>
               <p class="offer" id="offer"></p>
-              <a class="btn btn--navy btn--sm card__btn" href="https://t.me/wingmakerkh" target="_blank" rel="noopener" data-i18n="fee.btn">Get the fee sheet on Telegram</a>
+              <a class="btn btn--navy btn--sm card__btn" href="https://t.me/wingmakerkh" data-contact="telegram" target="_blank" rel="noopener" data-i18n="fee.btn">Get the fee sheet on Telegram</a>
             </article>
           </div>
         </div>
@@ -333,135 +357,15 @@
         </header>
 
         <div class="crew-ui" data-reveal data-crew>
-          <div class="crew-tabs" role="tablist" aria-label="WingMaker trainers">
-            <button class="crew-tab" type="button" role="tab" id="tab-sein" aria-controls="spot-sein" aria-selected="true" tabindex="0">
-              <span class="crew-tab__avatar crew-tab__avatar--pad"><img src="assets/team-sein.webp" alt="" width="112" height="112"></span>
-              <span class="crew-tab__text"><span class="crew-tab__name"><span class="crew-tab__full">Sein Ma Ma</span><span class="crew-tab__first" aria-hidden="true">Sein</span></span><span class="crew-tab__role" data-i18n="team.tab.founder">Founder</span></span>
-            </button>
-            <button class="crew-tab" type="button" role="tab" id="tab-su" aria-controls="spot-su" aria-selected="false" tabindex="-1">
-              <span class="crew-tab__avatar"><img src="assets/team-su-htra.webp" alt="" width="112" height="112"></span>
-              <span class="crew-tab__text"><span class="crew-tab__name"><span class="crew-tab__full">Su Htra</span><span class="crew-tab__first" aria-hidden="true">Su Htra</span></span><span class="crew-tab__role" data-i18n="team.tab.cofounder">Co-Founder</span></span>
-            </button>
-            <button class="crew-tab" type="button" role="tab" id="tab-khaing" aria-controls="spot-khaing" aria-selected="false" tabindex="-1">
-              <span class="crew-tab__avatar"><img src="assets/team-khaing.webp" alt="" width="112" height="112"></span>
-              <span class="crew-tab__text"><span class="crew-tab__name"><span class="crew-tab__full">Khaing Wathan</span><span class="crew-tab__first" aria-hidden="true">Khaing</span></span><span class="crew-tab__role" data-i18n="team.tab.recruit">Recruitment</span></span>
-            </button>
-            <button class="crew-tab" type="button" role="tab" id="tab-ian" aria-controls="spot-ian" aria-selected="false" tabindex="-1">
-              <span class="crew-tab__avatar"><img src="assets/team-ian.webp" alt="" width="112" height="112"></span>
-              <span class="crew-tab__text"><span class="crew-tab__name"><span class="crew-tab__full">Ian Davies</span><span class="crew-tab__first" aria-hidden="true">Ian</span></span><span class="crew-tab__role" data-i18n="team.tab.trainer">Trainer</span></span>
-            </button>
-            <button class="crew-tab" type="button" role="tab" id="tab-derek" aria-controls="spot-derek" aria-selected="false" tabindex="-1">
-              <span class="crew-tab__avatar"><img src="assets/team-derek.webp" alt="" width="112" height="112"></span>
-              <span class="crew-tab__text"><span class="crew-tab__name"><span class="crew-tab__full">Derek</span><span class="crew-tab__first" aria-hidden="true">Derek</span></span><span class="crew-tab__role" data-i18n="team.tab.creative">Creative</span></span>
-            </button>
-            <button class="crew-tab" type="button" role="tab" id="tab-liza" aria-controls="spot-liza" aria-selected="false" tabindex="-1">
-              <span class="crew-tab__avatar"><img src="assets/team-liza.webp" alt="" width="112" height="112"></span>
-              <span class="crew-tab__text"><span class="crew-tab__name"><span class="crew-tab__full">Lisa</span><span class="crew-tab__first" aria-hidden="true">Lisa</span></span><span class="crew-tab__role" data-i18n="team.tab.admin">Admin</span></span>
-            </button>
-          </div>
+          <div class="crew-tabs" role="tablist" aria-label="WingMaker trainers" data-team-tabs></div><!-- tabs: cms.js -->
 
           <div class="spotlight">
             <div class="spot-nav">
               <button class="spot-nav__btn" type="button" data-crew-prev aria-label="Previous trainer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <span class="spot-nav__count" aria-live="polite"><b data-crew-index>01</b> / 06</span>
+              <span class="spot-nav__count" aria-live="polite"><b data-crew-index>01</b> / <span data-crew-total>06</span></span>
               <button class="spot-nav__btn" type="button" data-crew-next aria-label="Next trainer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
-          <article class="spot" role="tabpanel" id="spot-sein" aria-labelledby="tab-sein" tabindex="0">
-            <div class="spot__photo spot__photo--pad">
-              <img src="assets/team-sein.webp" alt="Sein Ma Ma" width="600" height="800" loading="lazy">
-              <p class="spot__badge"><b data-count="20">20</b><span data-i18n="team.badge.aviation">+ years in<br>aviation</span></p>
-            </div>
-            <div class="spot__body">
-              <p class="spot__role" data-i18n="team.role.founder">Founder &amp; Trainer</p>
-              <h3 class="spot__name">Sein Ma Ma (Sein)</h3>
-              <ul class="spot__chips" aria-label="Highlights"><li data-i18n="team.chip.atp">Aviation Training Professional</li><li data-i18n="team.chip.iata">IATA certified</li></ul>
-              <p class="spot__bio" data-i18n="team.sein.bio">Over 20 years of international aviation experience, specializing in cabin crew operations, training management, safety, service excellence and professional development.</p>
-              <ul class="creds spot__creds">
-                  <li data-i18n="team.sein.c1">Instructional Design (IATA, Geneva)</li>
-                  <li data-i18n="team.sein.c2">Crew Resource Management Instructor (IATA, UK)</li>
-                  <li data-i18n="team.sein.c3">Safety &amp; Emergency Procedures Instructor</li>
-                  <li data-i18n="team.sein.c4">First Aid Instructor</li>
-                  <li data-i18n="team.sein.c5">Cabin Crew Training Management &amp; Leadership</li>
-              </ul>
-              <div class="spot__spec"><span class="spot__spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><p data-i18n="team.sein.spec"><b>Specialty</b>Cabin crew interview coaching, professional development &amp; aviation training</p></div>
-            </div>
-          </article>
-          <article class="spot" role="tabpanel" id="spot-su" aria-labelledby="tab-su" tabindex="0" hidden>
-            <div class="spot__photo">
-              <img src="assets/team-su-htra.webp" alt="Su Htra" width="600" height="800" loading="lazy">
-              <p class="spot__badge"><b data-count="21">21</b><span data-i18n="team.badge.flytrain">+ years<br>flying &amp; training</span></p>
-            </div>
-            <div class="spot__body">
-              <p class="spot__role" data-i18n="team.role.cofounder">Co-Founder &amp; Trainer</p>
-              <h3 class="spot__name">Su Htra</h3>
-              <ul class="spot__chips" aria-label="Highlights"><li>Qatar Airways</li><li data-i18n="team.chip.iata">IATA certified</li><li data-i18n="team.chip.ato">ATO trainer</li></ul>
-              <p class="spot__bio" data-i18n="team.su.bio">21+ years at 5-star airlines like Qatar Airways, other airlines and an Approved Training Organization (ATO). IATA-certified, and an expert in training &amp; development, customer service and safety.</p>
-              <ul class="creds spot__creds">
-                  <li data-i18n="team.su.c1">IATA-certified Crew Resource Management Instructor (Singapore)</li>
-                  <li data-i18n="team.su.c2">Aircrew Safety &amp; Emergency Procedures instructor (UK)</li>
-              </ul>
-              <div class="spot__spec"><span class="spot__spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><p data-i18n="team.su.spec"><b>Specialty</b>Training &amp; development, customer service &amp; airline safety</p></div>
-            </div>
-          </article>
-          <article class="spot" role="tabpanel" id="spot-khaing" aria-labelledby="tab-khaing" tabindex="0" hidden>
-            <div class="spot__photo">
-              <img src="assets/team-khaing.webp" alt="Khaing Wathan" width="600" height="800" loading="lazy">
-              <p class="spot__badge"><b data-count="16">16</b><span data-i18n="team.badge.flying">+ years<br>flying</span></p>
-            </div>
-            <div class="spot__body">
-              <p class="spot__role" data-i18n="team.role.recruit">Aviation Recruitment Consultant</p>
-              <h3 class="spot__name">Khaing Wathan</h3>
-              <ul class="spot__chips" aria-label="Highlights"><li>Qatar Airways</li><li data-i18n="team.chip.recruiter">Global recruiter</li></ul>
-              <p class="spot__bio" data-i18n="team.khaing.bio">16+ years at Qatar Airways, including 10 years as Cabin Services Director (Onboard Manager) and 2.5 years as a Global Recruitment Specialist.</p>
-              <ul class="creds spot__creds">
-                  <li data-i18n="team.khaing.c1">CV screening &amp; candidate selection</li>
-                  <li data-i18n="team.khaing.c2">Group assessments &amp; final interviews</li>
-                  <li data-i18n="team.khaing.c3">Grooming evaluations &amp; onboarding</li>
-                  <li data-i18n="team.khaing.c4">Cabin crew operations &amp; service excellence</li>
-              </ul>
-              <div class="spot__spec"><span class="spot__spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><p data-i18n="team.khaing.spec"><b>Specialty</b>Airline recruitment &amp; assessment</p></div>
-            </div>
-          </article>
-          <article class="spot" role="tabpanel" id="spot-ian" aria-labelledby="tab-ian" tabindex="0" hidden>
-            <div class="spot__photo spot__photo--full">
-              <img src="assets/team-ian.webp" alt="Ian Davies" width="600" height="800" loading="lazy">
-              <p class="spot__badge"><b data-count="20">20</b><span data-i18n="team.badge.training">+ years<br>training</span></p>
-            </div>
-            <div class="spot__body">
-              <p class="spot__role" data-i18n="team.role.trainer">Trainer</p>
-              <h3 class="spot__name">Ian Davies</h3>
-              <ul class="spot__chips" aria-label="Highlights"><li data-i18n="team.chip.regions">SE Asia · UK · Middle East</li><li data-i18n="team.chip.nlp">NLP Master</li></ul>
-              <p class="spot__bio" data-i18n="team.ian.bio">20+ years as a teacher, coach and trainer across South-East Asia, the UK and the Middle East. Co-Founder &amp; Director of Team Thinking Asia.</p>
-              <ul class="creds spot__creds">
-                  <li data-i18n="team.ian.c1">B.Ed (Hons), Liverpool John Moores University</li>
-                  <li data-i18n="team.ian.c2">NeuroLeadership Institute Brain Based Coach</li>
-                  <li data-i18n="team.ian.c3">Master Practitioner of NLP</li>
-              </ul>
-              <div class="spot__spec"><span class="spot__spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><p data-i18n="team.ian.spec"><b>Specialty</b>Communication, teamwork &amp; leadership</p></div>
-            </div>
-          </article>
-          <article class="spot" role="tabpanel" id="spot-derek" aria-labelledby="tab-derek" tabindex="0" hidden>
-            <div class="spot__photo">
-              <img src="assets/team-derek.webp" alt="Derek" width="400" height="601" loading="lazy">
-            </div>
-            <div class="spot__body">
-              <p class="spot__role" data-i18n="team.derek.label">Creative team</p>
-              <h3 class="spot__name">Derek</h3>
-              <ul class="spot__chips" aria-label="Role"><li data-i18n="team.derek.role">Social Media &amp; Creative Management</li></ul>
-              <p class="spot__bio" data-i18n="team.derek.bio">Derek oversees WingMaker’s digital marketing, social media presence, brand communication, and promotional activities. He is responsible for developing engaging content, increasing brand awareness, and connecting WingMaker with aspiring cabin crew and hospitality professionals through various digital platforms.</p>
-            </div>
-          </article>
-          <article class="spot" role="tabpanel" id="spot-liza" aria-labelledby="tab-liza" tabindex="0" hidden>
-            <div class="spot__photo">
-              <img src="assets/team-liza.webp" alt="Lisa" width="600" height="746" loading="lazy">
-            </div>
-            <div class="spot__body">
-              <p class="spot__role" data-i18n="team.support.label">Student support</p>
-              <h3 class="spot__name">Lisa</h3>
-              <ul class="spot__chips" aria-label="Role"><li data-i18n="team.support.role">Admin &amp; Customer Service Assistant</li></ul>
-              <p class="spot__bio" data-i18n="team.liza.bio">Lisa oversees daily administrative activities, student enquiries, registration, and training coordination. She is dedicated to providing friendly and professional support, ensuring that every student receives a smooth and positive experience throughout their journey with WingMaker.</p>
-            </div>
-          </article>
+            <!-- one profile panel per team member: cms.js -->
           </div>
         </div>
 
@@ -482,18 +386,8 @@
           <h2 data-i18n="act.h2">Life at WingMaker.</h2>
           <p class="section__lead" data-i18n="act.lead">Workshops, guest speakers, partner events and classroom practice. Here's what happens on campus.</p>
         </header>
-        <!-- First tile is the large one. -->
-        <div class="gallery" data-reveal>
-          <figure><img src="assets/classroom.webp" alt="A trainer leading a role-play session with students around a meeting table" loading="lazy"><figcaption data-i18n="act.c6">Role-play practice</figcaption></figure>
-          <figure><img src="assets/guest-speaker.webp" alt="Guest trainer Ian Davies speaking with students during a training session" loading="lazy"><figcaption data-i18n="act.c1">Guest speaker session</figcaption></figure>
-          <figure><img src="assets/workshop.webp" alt="Visitors adding notes to a wing-shaped vision board on open day" loading="lazy"><figcaption data-i18n="act.c2">Open day</figcaption></figure>
-          <figure><img src="assets/partnership.webp" alt="Presenting WingMaker's partnerships to students" loading="lazy"><figcaption data-i18n="act.c3">Partnership launch</figcaption></figure>
-          <figure><img src="assets/meet-cofounder.webp" alt="Introducing the WingMaker co-founder at an event" loading="lazy"><figcaption data-i18n="act.c4">Meet the co-founder</figcaption></figure>
-          <figure><img src="assets/event-wall.webp" alt="A visitor writing on the WingMaker event wall" loading="lazy"><figcaption data-i18n="act.c5">Event wall</figcaption></figure>
-          <figure><img src="assets/activity-lego.webp" alt="Trainees in WingMaker polos holding the small Lego scenes they built" loading="lazy"><figcaption data-i18n="act.c7">Building with Lego</figcaption></figure>
-          <figure><img src="assets/activity-spaghetti.webp" alt="Trainees laughing as they build a tower from spaghetti and marshmallows" loading="lazy"><figcaption data-i18n="act.c8">Spaghetti challenge</figcaption></figure>
-          <figure><img src="assets/activity-team.webp" alt="The WingMaker trainer and trainees standing together in the classroom" loading="lazy"><figcaption data-i18n="act.c9">Trainer &amp; trainees</figcaption></figure>
-        </div>
+        <!-- Photos come from the CMS (cms.js). The first tile is the large one. -->
+        <div class="gallery" data-reveal data-gallery></div>
       </div>
     </section>
 
@@ -525,7 +419,7 @@
           <span class="jobs-filter__count" aria-live="polite" data-jobs-count></span>
         </div>
 
-        <!-- Listings are rendered from the RECRUITMENT list at the top of main.js -->
+        <!-- Listings are rendered by main.js from the airlines list (CMS, or content-defaults.js) -->
         <div class="jobs-root" data-jobs-root>
           <noscript>
             <p class="jobs-empty">Turn on JavaScript to see the latest listings, or visit <a href="https://www.emiratesgroupcareers.com/cabin-crew/">Emirates Group Careers</a>.</p>
@@ -558,6 +452,23 @@
       </div>
     </section>
 
+    <!-- ============ LATEST BLOG POSTS ============ -->
+    <!-- The publish step (scripts/build.mjs) fills the list and shows the section when there are posts. -->
+    <section class="section latest" id="blog" data-latest hidden>
+      <div class="wrap">
+        <header class="latest__head">
+          <div>
+            <p class="kicker" data-i18n="latest.kicker">From the blog</p>
+            <h2 data-i18n="latest.h2">Guides and recruitment news.</h2>
+          </div>
+          <a href="blog/" class="btn btn--light btn--sm" data-latest-all><span data-i18n="latest.all">All posts</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </header>
+        <ul class="posts posts--latest" data-latest-list></ul>
+      </div>
+    </section>
+
     <!-- ============ PARTNERSHIP ============ -->
     <section class="section section--sky" id="partners">
       <div class="wrap partnership">
@@ -565,16 +476,7 @@
           <p class="kicker" data-i18n="part.kicker">Student benefits</p>
           <h2 data-i18n="part.h2">Our Partnership</h2>
           <p class="section__lead" data-i18n="part.lead">Through these partnerships, every WingMaker student enjoys exclusive benefits.</p>
-          <ul class="partners">
-            <li class="partner">
-              <span class="partner__logo partner__logo--img"><img src="assets/partner-phoenix.webp" alt="Phoenix Beauty Center logo" width="800" height="892" decoding="async"></span>
-              <div><b>Phoenix Beauty Center</b><small data-i18n="part.p1">Beauty &amp; grooming partner</small></div>
-            </li>
-            <li class="partner">
-              <span class="partner__logo partner__logo--img"><img src="assets/partner-prince-smile.webp" alt="Prince Smile Dental Clinic logo" width="800" height="898" decoding="async"></span>
-              <div><b>Prince Smile Dental Clinic</b><small data-i18n="part.p2">Dental care partner</small></div>
-            </li>
-          </ul>
+          <ul class="partners" data-partners></ul><!-- cards: cms.js -->
         </div>
         <figure class="partnership__media" data-reveal="clip">
           <img src="assets/partnership.webp" alt="WingMaker presenting its partners, Phoenix Beauty Center and Prince Smile Dental Clinic" loading="lazy">
@@ -591,15 +493,15 @@
             <h2 data-i18n="cta.h2">Your wings start with one conversation.</h2>
             <p data-i18n="cta.p">Talk to us about the program, schedule, requirements and where you want your career to go. No cost, no pressure. Seats are limited.</p>
             <div class="cta__actions">
-              <a class="btn btn--primary" href="https://t.me/wingmakerkh" target="_blank" rel="noopener">
+              <a class="btn btn--primary" href="https://t.me/wingmakerkh" data-contact="telegram" target="_blank" rel="noopener">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3z" fill="currentColor"/></svg>
                 <span data-i18n="cta.tg">Message on Telegram</span>
               </a>
-              <a class="btn btn--wa" href="https://m.me/wingmakercambodia" target="_blank" rel="noopener">
+              <a class="btn btn--wa" href="https://m.me/wingmakercambodia" data-contact="messenger" target="_blank" rel="noopener">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2C6.5 2 2 6.2 2 11.5c0 2.9 1.3 5.4 3.4 7.1V22l3.1-1.7c.8.2 1.6.3 2.5.3 5.5 0 10-4.2 10-9.5S17.5 2 12 2zm1 12.7-2.5-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7-5.4 5.7z"/></svg>
                 <span data-i18n="cta.wa">Chat on Messenger</span>
               </a>
-              <a class="btn btn--light" href="tel:+855964416322"><span data-i18n="cta.call">Call</span>&nbsp;+855 96 441 6322</a>
+              <a class="btn btn--light" href="tel:+855964416322" data-contact="phone"><span data-i18n="cta.call">Call</span>&nbsp;<span data-contact-text="phone">+855 96 441 6322</span></a>
             </div>
           </div>
           <div class="mosaic" aria-hidden="true" data-mosaic>
@@ -618,20 +520,20 @@
           <p class="section__lead" data-i18n="contact.lead">Our campus is in Boeng Trabaek, Chamkar Mon, right in front of Brown Rule.</p>
         </div>
         <div class="contact__grid">
-          <a class="contact__card" data-reveal href="https://www.google.com/maps/search/?api=1&amp;query=Condo+56+484+Street+Boeng+Trabaek+Chamkar+Mon+Phnom+Penh" target="_blank" rel="noopener">
+          <a class="contact__card" data-reveal href="https://www.google.com/maps/search/?api=1&amp;query=Condo+56+484+Street+Boeng+Trabaek+Chamkar+Mon+Phnom+Penh" data-contact="map" target="_blank" rel="noopener">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
             <span class="contact__label" data-i18n="contact.address">Address</span>
-            <span>Condo 56, 484th Street, 7 Boeng Trabaek, Chamkar Mon, Phnom Penh 12306</span>
+            <span data-contact-text="address">Condo 56, 484th Street, 7 Boeng Trabaek, Chamkar Mon, Phnom Penh 12306</span>
           </a>
-          <a class="contact__card" data-reveal href="tel:+855964416322">
+          <a class="contact__card" data-reveal href="tel:+855964416322" data-contact="phone">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
             <span class="contact__label" data-i18n="contact.phone">Phone</span>
-            <span>+855 96 441 6322</span>
+            <span data-contact-text="phone">+855 96 441 6322</span>
           </a>
-          <a class="contact__card" data-reveal href="mailto:admin@wingmaker-kh.com">
+          <a class="contact__card" data-reveal href="mailto:admin@wingmaker-kh.com" data-contact="email">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             <span class="contact__label" data-i18n="contact.email">Email</span>
-            <span>admin@wingmaker-kh.com</span>
+            <span data-contact-text="email">admin@wingmaker-kh.com</span>
           </a>
         </div>
       </div>
@@ -666,25 +568,27 @@
       <div class="footer__brand">
         <img src="assets/logo-footer.png" alt="WingMaker" width="170" height="26">
         <p data-i18n="footer.tag">From Cambodia, to the World.</p>
+        <p class="footer__links" data-blog-footer hidden><a href="blog/" data-i18n="footer.blog">Blog</a></p>
       </div>
       <ul class="social" aria-label="Social media">
-        <li><a href="https://www.facebook.com/search/top?q=WingMaker%20Cambodia" target="_blank" rel="noopener" aria-label="Facebook: WingMaker Cambodia">
+        <li><a href="https://www.facebook.com/search/top?q=WingMaker%20Cambodia" data-contact="facebook" target="_blank" rel="noopener" aria-label="Facebook: WingMaker Cambodia">
           <svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" fill="currentColor"/></svg></a></li>
-        <li><a href="https://www.instagram.com/wingmakercambodia" target="_blank" rel="noopener" aria-label="Instagram: @wingmakercambodia">
+        <li><a href="https://www.instagram.com/wingmakercambodia" data-contact="instagram" target="_blank" rel="noopener" aria-label="Instagram: @wingmakercambodia">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
-        <li><a href="https://www.tiktok.com/@wingmakercambodia" target="_blank" rel="noopener" aria-label="TikTok: @wingmakercambodia">
+        <li><a href="https://www.tiktok.com/@wingmakercambodia" data-contact="tiktok" target="_blank" rel="noopener" aria-label="TikTok: @wingmakercambodia">
           <svg viewBox="0 0 24 24"><path d="M16 3c.3 2.4 1.9 4.1 4 4.3v3.3a7.4 7.4 0 0 1-4-1.3v6.2A5.5 5.5 0 1 1 10.5 10v3.4a2.2 2.2 0 1 0 2.2 2.2V3H16z" fill="currentColor"/></svg></a></li>
-        <li><a href="https://m.me/wingmakercambodia" target="_blank" rel="noopener" aria-label="Messenger: WingMaker Cambodia">
+        <li><a href="https://m.me/wingmakercambodia" data-contact="messenger" target="_blank" rel="noopener" aria-label="Messenger: WingMaker Cambodia">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2C6.5 2 2 6.2 2 11.5c0 2.9 1.3 5.4 3.4 7.1V22l3.1-1.7c.8.2 1.6.3 2.5.3 5.5 0 10-4.2 10-9.5S17.5 2 12 2zm1 12.7-2.5-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7-5.4 5.7z"/></svg></a></li>
-        <li><a href="https://t.me/wingmakerkh" target="_blank" rel="noopener" aria-label="Telegram: @wingmakerkh">
+        <li><a href="https://t.me/wingmakerkh" data-contact="telegram" target="_blank" rel="noopener" aria-label="Telegram: @wingmakerkh">
           <svg viewBox="0 0 24 24"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3z" fill="currentColor"/></svg></a></li>
       </ul>
       <p class="footer__copy">© <span id="year">2026</span> WingMaker Cambodia. <span data-i18n="footer.rights">All rights reserved.</span></p>
     </div>
   </footer>
 
-  <script src="site-config.js"></script>
+  <script src="content-defaults.js"></script>
   <script src="i18n.js"></script>
+  <script src="cms.js"></script>
   <script src="main.js" defer></script>
 </body>
 </html>

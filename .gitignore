@@ -5,3 +5,10 @@
 /*.png
 /*.jpg
 /*.jpeg
+
+# local preview settings for the Claude Code app
+.claude/
+
+# publish step: installed tools and the built website
+node_modules/
+_site/

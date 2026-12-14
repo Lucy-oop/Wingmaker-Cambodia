@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every page of the website, for search engines. Once the automatic publish step is set up,
+     this file is written on every publish and this copy is no longer used. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://wingmaker-kh.com/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://wingmaker-kh.com/blog/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://wingmaker-kh.com/blog/emirates-cabin-crew-open-day-phnom-penh/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+</urlset>

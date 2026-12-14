@@ -1,0 +1,18 @@
+{
+  "name": "wingmaker-site",
+  "private": true,
+  "description": "Publish step for wingmaker-kh.com: writes the finished English and Khmer pages, the blog, robots.txt and sitemap.xml into _site/",
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || >=24.15.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-build.mjs _site",
+    "first-post-sql": "node scripts/first-post-sql.mjs"
+  },
+  "dependencies": {
+    "jsdom": "31.3.0",
+    "marked": "18.4.1"
+  }
+}

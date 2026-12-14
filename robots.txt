@@ -1,0 +1,13 @@
+# WingMaker Cambodia — https://wingmaker-kh.com
+# Every crawler may read the website; the staff editor (/admin/) is private.
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+# OAI-SearchBot is the crawler behind ChatGPT search.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://wingmaker-kh.com/sitemap.xml

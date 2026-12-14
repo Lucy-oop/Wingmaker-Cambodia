@@ -1,0 +1,83 @@
+/* =========================================================
+   WingMaker Cambodia — blog pages (loaded after styles.css)
+   ========================================================= */
+.blog-page { background: var(--paper); }
+.blog-page main { padding-top: calc(var(--nav-h) + 40px); }
+.narrow { width: min(760px, 100% - 32px); margin-inline: auto; }
+
+/* breadcrumb */
+.crumbs { display: flex; flex-wrap: wrap; gap: .4em; margin-bottom: 22px; font: 600 .86rem/1.4 var(--font-label); color: var(--muted); }
+.crumbs a { color: var(--cyan-ink); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs span[aria-hidden] { color: var(--line); }
+
+/* ---------- one post ---------- */
+.post__head { margin-bottom: 32px; }
+.post__title { font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.12; margin-bottom: 18px; }
+.post__lead { font-size: 1.2rem; line-height: 1.6; color: var(--muted); }
+.post__meta { display: flex; flex-wrap: wrap; gap: .3em 1.2em; margin-top: 20px; font-size: .9rem; color: var(--muted); }
+.post__meta b { color: var(--navy-900); font-weight: 700; }
+.post__cover { margin: 0 auto 44px; width: min(1000px, 100% - 32px); }
+.post__cover img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: var(--r-lg); background: var(--sky); }
+.post__cover figcaption { margin-top: 10px; font-size: .85rem; color: var(--muted); text-align: center; }
+
+/* article text */
+.prose { font-size: 1.07rem; line-height: 1.75; color: #1B2D5E; }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { font: 700 clamp(1.45rem, 2.6vw, 1.85rem)/1.25 var(--font-head); letter-spacing: -.015em; color: var(--navy-900); margin-top: 2.1em; }
+.prose h3 { font: 700 1.25rem/1.3 var(--font-head); margin-top: 1.8em; }
+.prose h4 { font: 700 1.05rem/1.35 var(--font-head); margin-top: 1.5em; }
+.prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: .6em; }
+.prose a { color: var(--cyan-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose a:hover { color: var(--navy); }
+.prose strong, .prose b { color: var(--navy-900); }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li + li { margin-top: .45em; }
+.prose li::marker { color: var(--cyan-ink); font-weight: 700; }
+.prose blockquote { margin-inline: 0; padding: 18px 22px; border-left: 4px solid var(--cyan); background: var(--sky); border-radius: 0 var(--r-sm) var(--r-sm) 0; color: var(--navy-900); }
+.prose img { width: 100%; height: auto; border-radius: var(--r-md); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
+.prose table { width: 100%; border-collapse: collapse; font-size: .98rem; line-height: 1.5; }
+.prose th, .prose td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose thead th { font: 700 .78rem/1.2 var(--font-label); letter-spacing: .08em; text-transform: uppercase; color: var(--cyan-ink); border-bottom: 2px solid var(--cyan); }
+.prose tbody th { width: 34%; color: var(--navy-900); font-weight: 700; }
+.prose .table-wrap { overflow-x: auto; }
+
+/* "checked on" note and FAQ */
+.note { display: flex; gap: 12px; padding: 16px 18px; border-radius: var(--r-sm); background: var(--sky); border: 1px solid var(--line); font-size: .95rem; line-height: 1.55; color: var(--navy-900); }
+.note svg { flex: none; width: 22px; height: 22px; margin-top: 1px; fill: none; stroke: var(--cyan-ink); stroke-width: 2; stroke-linecap: round; }
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font: 700 1.05rem/1.4 var(--font-head); color: var(--navy-900); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font-size: 1.4rem; line-height: 1; color: var(--cyan-ink); transition: transform .25s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details > *:not(summary) { margin-top: 10px; }
+
+/* call to action at the end of a post */
+.post__cta { margin: 56px auto 0; padding: clamp(26px, 4vw, 40px); border-radius: var(--r-lg); background: var(--navy-900); color: #DCE6FA; }
+.post__cta h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; }
+.post__cta p { max-width: 36em; }
+.post__cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.post__cta .btn--light:hover { background: var(--cyan-soft); }
+.post__foot { padding-bottom: clamp(64px, 9vw, 110px); }
+
+/* ---------- blog list ---------- */
+.blog-head { margin-bottom: 40px; }
+.blog-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 14px; }
+.blog-head p { font-size: 1.15rem; color: var(--muted); max-width: 38em; }
+.posts { padding-bottom: clamp(64px, 9vw, 110px); }
+
+/* Khmer text */
+html[lang="km"] .prose, html[lang="km"] .post__lead, html[lang="km"] .post-card p { font-family: var(--font-km); line-height: 1.9; }
+html[lang="km"] .post__title, html[lang="km"] .blog-head h1 { font-family: var(--font-km); line-height: 1.4; }
+
+/* the blog link is the current section (the home page's sliding highlight needs main.js) */
+@media (min-width: 1121px) { .blog-page .nav__link.is-active { background: var(--cyan-soft); } }
+
+/* 404 page (written by the publish step) */
+.notfound { padding: clamp(48px, 10vw, 120px) 0; text-align: center; }
+.notfound h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 32px 0 14px; }
+.notfound p { color: var(--muted); font-size: 1.1rem; }
+.notfound img { margin-inline: auto; }
+.notfound__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }

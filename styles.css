@@ -199,9 +199,11 @@ p { margin: 0; }
 @keyframes heroIn { from { opacity: 0; transform: translateY(18px); } }
 .hero .eyebrow { background: #fff; border-color: transparent; color: var(--teal-900); box-shadow: 0 10px 24px -14px rgba(6,59,68,.5); }
 .hero__title {
-  font-size: clamp(2.7rem, 6.2vw, 5.6rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.02; margin: 22px 0 20px;
+  font-size: clamp(2.7rem, 6.2vw, 5.6rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.02; margin: 0 0 20px;
   color: var(--teal-900); text-shadow: 0 0 28px rgba(255,255,255,.55), 0 0 2px rgba(255,255,255,.35);
 }
+/* the eyebrow pill sits inside the h1 (so the heading names the service) but keeps its small-type look */
+.hero__title .eyebrow { display: flex; width: fit-content; margin-bottom: 22px; text-shadow: none; }
 .hero__title .roll { display: block; }
 /* "World." gets a brand highlighter stroke instead of a coloured word */
 .hero__title em { font-style: italic; font-weight: 600; position: relative; z-index: 0; color: var(--teal-900); }
@@ -965,6 +967,11 @@ html.dialog-open { overflow: hidden; }
 .lang button[lang="km"] { font-family: var(--font-km); letter-spacing: 0; }
 .lang button[aria-pressed="true"] { background: var(--navy); color: #fff; }
 .lang button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+/* published pages: the language buttons are links to the English and Khmer pages */
+.lang a { padding: 7px 11px; border-radius: 999px; font: 700 .8rem/1 var(--font-label); letter-spacing: .04em; color: var(--teal-900); text-decoration: none; transition: background-color .25s, color .25s; }
+.lang a[lang="km"] { font-family: var(--font-km); letter-spacing: 0; }
+.lang a[aria-current="true"] { background: var(--navy); color: #fff; }
+.lang a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
 @media (max-width: 1120px) { .lang { margin-left: auto; } }
 
 /* Khmer typography: Latin display faces have no Khmer glyphs, and Khmer needs taller lines, no tracking */
@@ -988,7 +995,7 @@ html[lang="km"] .nav__link { font-size: .9rem; }
    PROGRAMS — "coming soon" state (set in site-config.js)
    ========================================================= */
 .pgm__soon { display: inline-block; margin-left: 6px; padding: 3px 8px; border-radius: 999px; background: var(--cyan); color: var(--navy-900); font: 800 .6rem/1.2 var(--font-label); letter-spacing: .08em; text-transform: uppercase; vertical-align: 2px; }
-.pgm__switch[hidden], .pgm__soon[hidden], .pgm[hidden], .btn[hidden], .offer[hidden] { display: none; }
+.pgm__switch[hidden], .pgm__switch button[hidden], .pgm__soon[hidden], .pgm[hidden], .btn[hidden], .offer[hidden] { display: none; }
 .pgm__notice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-sm); background: var(--cyan-soft); border: 1px solid rgba(5,195,221,.5); color: var(--teal-900); font-weight: 600; font-size: .93rem; line-height: 1.5; }
 .pgm__notice svg { flex: none; width: 20px; height: 20px; margin-top: 2px; fill: none; stroke: var(--cyan-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .pgm__notice[hidden] { display: none; }
@@ -1036,7 +1043,7 @@ html[lang="km"] .nav__link { font-size: .9rem; }
   .nav__logo img { width: 104px; }
   .nav__logo-sub { padding-left: 7px; font-size: .56rem; letter-spacing: .1em; }
   .lang { margin-right: 6px; }
-  .lang button { padding: 6px 8px; font-size: .74rem; }
+  .lang button, .lang a { padding: 6px 8px; font-size: .74rem; }
 }
 
 /* ---------------- Team extras: family banner + support card ---------------- */
@@ -1168,4 +1175,39 @@ html[lang="km"] .nav__link { font-size: .9rem; }
 .team-extra { grid-template-columns: 1fr; }
 .team-extra .team-family { min-height: 380px; }
 @media (max-width: 860px) { .team-extra .team-family { min-height: 0; aspect-ratio: 3 / 2; } }
-#tab-liza .crew-tab__avatar img { object-position: 50% 75%; }
+
+/* ---- CMS: when Supabase is connected, the page stays hidden until the content staff saved at /admin
+   is in place (a few ms on a return visit, at most 1.8 s on a first visit). main.js removes the class;
+   the animation is a safety net so the page can never stay blank. ---- */
+html.cms-wait body { opacity: 0; animation: cmsReveal 0s 2.5s forwards; }
+@keyframes cmsReveal { to { opacity: 1; } }
+
+/* =========================================================
+   Blog: post cards (home page strip and /blog/), footer link
+   The publish step (scripts/build.mjs) fills these in.
+   ========================================================= */
+.posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+.post-card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: #fff; transition: box-shadow .3s var(--ease), transform .3s var(--ease); }
+.post-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.post-card img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; background: var(--sky); }
+.post-card__body { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 24px; flex: 1; }
+.post-card__cat { font: 700 .74rem/1.2 var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan-ink); }
+.post-card h2 { font: 700 1.25rem/1.3 var(--font-head); letter-spacing: -.01em; }
+.post-card h2 a { text-decoration: none; }
+.post-card h2 a::after { content: ""; position: absolute; inset: 0; }   /* whole card is the link */
+.post-card p { color: var(--muted); font-size: .97rem; line-height: 1.55; }
+.post-card time { margin-top: auto; font-size: .85rem; color: var(--muted); }
+
+/* footer link to the blog */
+.footer__links { display: flex; gap: 18px; margin-top: 10px; font-weight: 700; }
+.footer__links a { color: var(--navy-900); text-decoration: none; }
+.footer__links a:hover { text-decoration: underline; }
+html[lang="km"] .post-card p { font-family: var(--font-km); line-height: 1.9; }
+.latest__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 32px; margin-bottom: clamp(28px, 4vw, 44px); }
+.latest__head h2 { margin: 0; }
+.posts--latest { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.posts--latest h3 { font: 700 1.2rem/1.3 var(--font-head); letter-spacing: -.01em; }
+.posts--latest h3 a { text-decoration: none; }
+.posts--latest h3 a::after { content: ""; position: absolute; inset: 0; }
+.nav__link[hidden], .footer__links[hidden], .latest[hidden] { display: none; }
+

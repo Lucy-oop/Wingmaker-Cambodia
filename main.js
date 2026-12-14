@@ -1,35 +1,46 @@
-/* WingMaker Cambodia — interactions */
-(() => {
+/* WingMaker Cambodia — interactions
+   Runs once cms.js has put the page content in place (window.CMS_READY),
+   then un-hides the page (index.html hides it with html.cms-wait while CMS content loads). */
+((start) => {
+  const run = () => { try { start(); } finally { document.documentElement.classList.remove('cms-wait'); } };
+  (window.CMS_READY || Promise.resolve()).then(run, run);
+})(() => {
   document.documentElement.classList.add('js');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  /* ---------------- Site settings (site-config.js) ---------------- */
-  const CFG = window.SITE_CONFIG || {};
+  /* ---------------- Site content ----------------
+     Saved by staff in the CMS (/admin) and prepared by cms.js;
+     content-defaults.js is what shows until something is saved. */
+  const CONTENT = window.SITE_CONTENT || window.SITE_DEFAULTS || {};
+  const CFG = CONTENT.settings || {};
+  const CONTACT = CONTENT.contact || {};
+  const TELEGRAM = CONTACT.telegram || 'https://t.me/wingmakerkh';
+  const MESSENGER = CONTACT.messenger || 'https://m.me/wingmakercambodia';
+  const TEL = `tel:${(CONTACT.phone || '+855964416322').replace(/[^\d+]/g, '')}`;
   const STATUS = { offline: 'open', online: 'open', ...(CFG.programs || {}) }; // 'open' | 'coming-soon' | 'hidden'
   const FORMS = CFG.enrollForms || {};
-  const INTAKE = CFG.intake || {};
-  const OPEN_KEYS = ['offline', 'online'].filter((k) => STATUS[k] === 'open');
 
   /* ---------------- Language: English / Khmer (i18n.js) ---------------- */
   const I18N = window.I18N || { km: {}, ui: {} };
   // English lives in the HTML; remember it before anything rewrites the text
   const i18nEls = [...document.querySelectorAll('[data-i18n]')].map((el) => ({ el, key: el.dataset.i18n, en: el.innerHTML }));
+  // pages written by the publish step are one language each (/ and /km/); the hand-written page switches in place
+  const BUILT = document.documentElement.hasAttribute('data-built');
   let lang = 'en';
-  try { if (localStorage.getItem('wm-lang') === 'km') lang = 'km'; } catch (e) { /* storage blocked */ }
-  const qLang = new URLSearchParams(location.search).get('lang'); // ?lang=km links straight to Khmer
-  if (qLang === 'km' || qLang === 'en') lang = qLang;
+  if (BUILT) {
+    lang = document.documentElement.lang === 'km' ? 'km' : 'en';
+  } else {
+    try { if (localStorage.getItem('wm-lang') === 'km') lang = 'km'; } catch (e) { /* storage blocked */ }
+    const qLang = new URLSearchParams(location.search).get('lang'); // ?lang=km links straight to Khmer
+    if (qLang === 'km' || qLang === 'en') lang = qLang;
+  }
   const ui = () => (I18N.ui && (I18N.ui[lang] || I18N.ui.en)) || {};
   const langHooks = []; // sections that rebuild their own text on a language change
 
-  const KM_DIGITS = '០១២៣៤៥៦៧៨៩';
-  const kmNum = (v) => String(v).replace(/\d/g, (d) => KM_DIGITS[d]);
-  const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const MONTHS_KM = ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'];
-  const fmtDate = (iso) => {
-    const [y, m, d] = iso.split('-').map(Number);
-    return lang === 'km' ? `${kmNum(d)} ${MONTHS_KM[m - 1]} ${kmNum(y)}` : `${d} ${MONTHS_LONG[m - 1]} ${y}`;
-  };
+  // the language-dependent parts are drawn by cms.js (shared with the publish step)
+  const P = window.CMS.page;
+  const ASSET_ROOT = document.documentElement.dataset.root || ''; // '../' on the Khmer page (km/index.html)
 
   const applyText = () => {
     document.documentElement.lang = lang;
@@ -43,19 +54,8 @@
     if (h1) h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
   };
 
-  // next intake: date, days, time, duration come from site-config.js
-  const renderIntake = () => {
-    const pick = (v) => (v ? (v[lang] || v.en || '') : '');
-    const set = (k, html) => document.querySelectorAll(`[data-cfg="${k}"]`).forEach((el) => { el.innerHTML = html; });
-    if (INTAKE.date) {
-      const d = fmtDate(INTAKE.date);
-      set('date', esc(d));
-      if (ui().note) set('note', esc(ui().note(d)));
-    }
-    if (INTAKE.days) set('days', esc(pick(INTAKE.days)));
-    if (INTAKE.time) set('time', esc(pick(INTAKE.time)));
-    if (INTAKE.duration) set('duration', esc(pick(INTAKE.duration)));
-  };
+  // next intake: date, days, time, duration come from the site settings
+  const renderIntake = () => P.renderIntake(CONTENT, lang);
 
   if (lang !== 'en') applyText();
   renderIntake();
@@ -146,7 +146,7 @@
     if (e.key === 'Escape') { setMenu(false); toggle.focus(); return; }
     if (e.key !== 'Tab') return;
     // cycle through toggle + menu links in visual order, never leaving the sheet
-    const focusables = [toggle, ...links.querySelectorAll('a'), ...document.querySelectorAll('.lang button')];
+    const focusables = [toggle, ...links.querySelectorAll('a'), ...document.querySelectorAll('.lang [data-lang]')];
     const i = focusables.indexOf(document.activeElement);
     e.preventDefault();
     focusables[(i + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length].focus();
@@ -192,15 +192,13 @@
   });
 
   /* ---------------- Enrollment forms (Google Forms) ----------------
-     Form links are set in site-config.js (enrollForms). While a link is empty,
+     Form links come from the site settings (enrollForms). While a link is empty,
      the popup offers Telegram / WhatsApp / phone instead. */
   const WA_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2C6.5 2 2 6.2 2 11.5c0 2.9 1.3 5.4 3.4 7.1V22l3.1-1.7c.8.2 1.6.3 2.5.3 5.5 0 10-4.2 10-9.5S17.5 2 12 2zm1 12.7-2.5-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7-5.4 5.7z"/></svg>';
   const TG_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3z"/></svg>';
 
-  // the main "Enroll now" button points at the first program that is open
-  document.querySelectorAll('[data-enroll-main]').forEach((b) => {
-    if (OPEN_KEYS.length) b.dataset.enroll = OPEN_KEYS[0]; else b.removeAttribute('data-enroll');
-  });
+  // the main "Enroll now" button points at the first open program; open programs link to their form (cms.js)
+  P.renderEnrollLinks(CONTENT);
 
   const dialog = document.getElementById('enrollDialog');
   const dialogBody = document.getElementById('enrollBody');
@@ -231,9 +229,9 @@
         '<div class="enroll__empty">' +
         `<h3>${esc(t.dlgSoonTitle)}</h3><p>${esc(t.dlgSoonText)}</p>` +
         '<div class="enroll__actions">' +
-        `<a class="btn btn--primary" href="https://t.me/wingmakerkh" target="_blank" rel="noopener">${TG_ICON}${esc(t.telegram)}</a>` +
-        `<a class="btn btn--wa" href="https://m.me/wingmakercambodia" target="_blank" rel="noopener">${WA_ICON}${esc(t.whatsapp)}</a>` +
-        `<a class="btn btn--navy" href="tel:+855964416322">${esc(t.call)}</a>` +
+        `<a class="btn btn--primary" href="${esc(TELEGRAM)}" target="_blank" rel="noopener">${TG_ICON}${esc(t.telegram)}</a>` +
+        `<a class="btn btn--wa" href="${esc(MESSENGER)}" target="_blank" rel="noopener">${WA_ICON}${esc(t.whatsapp)}</a>` +
+        `<a class="btn btn--navy" href="${esc(TEL)}">${esc(t.call)}</a>` +
         '</div></div>';
     }
     dialog.showModal();
@@ -241,8 +239,6 @@
     return true;
   };
   document.querySelectorAll('[data-enroll]').forEach((btn) => {
-    const url = FORMS[btn.dataset.enroll];
-    if (url && STATUS[btn.dataset.enroll] === 'open') { btn.href = url; btn.target = '_blank'; btn.rel = 'noopener'; } // works without the popup too
     btn.addEventListener('click', (e) => { if (openEnroll(btn.dataset.enroll)) e.preventDefault(); });
   });
   if (dialog) {
@@ -255,106 +251,9 @@
   }
 
   /* ---------------- Programs: format switcher ----------------
-     Text for both programs, in English and Khmer. Which programs show, and
-     whether they are open or "coming soon", is set in site-config.js. */
-  PROGRAMS = {
-    offline: {
-      en: {
-        num: 'Program 01', label: 'In-class program',
-        title: 'Offline Cabin Crew Preparation Program',
-        tag: 'Practice in Person. Perform with Confidence.',
-        desc: 'An intensive classroom-based training program that focuses on practical skills, professional presentation and real-life airline recruitment simulations.',
-        facts: {
-          format: 'Face-to-face classroom training',
-          duration: '5 weeks',
-          type: 'Instructor-led lessons and practical workshops',
-          materials: 'Printed notes, worksheets and training activities',
-        },
-        learn: [
-          'Aviation industry knowledge and cabin crew responsibilities',
-          'English communication and speaking practice',
-          'Professional grooming, posture and body language',
-          'Customer service and passenger interaction role-play',
-          'CV preparation and airline application guidance',
-          'Face-to-face airline interview simulations',
-          'Group discussions and assessment-day practice',
-        ],
-        benefits: ['Direct instructor support', 'Hands-on practical training', 'Professional grooming practice', 'Realistic interview simulations', 'Personal performance feedback', 'Confidence-building activities'],
-        cta: 'Enroll in the in-class program',
-      },
-      km: {
-        num: 'កម្មវិធី ០១', label: 'កម្មវិធីរៀនក្នុងថ្នាក់',
-        title: 'កម្មវិធីត្រៀមខ្លួនជាបុគ្គលិកបម្រើការលើយន្តហោះ (ក្នុងថ្នាក់)',
-        tag: 'អនុវត្តផ្ទាល់។ បង្ហាញខ្លួនដោយទំនុកចិត្ត។',
-        desc: 'កម្មវិធីបណ្តុះបណ្តាលយ៉ាងយកចិត្តទុកដាក់ក្នុងថ្នាក់រៀន ដែលផ្តោតលើជំនាញអនុវត្ត ការបង្ហាញខ្លួនប្រកបដោយវិជ្ជាជីវៈ និងការក្លែងធ្វើការជ្រើសរើសបុគ្គលិករបស់ក្រុមហ៊ុនអាកាសចរណ៍ដូចការពិត។',
-        facts: {
-          format: 'ការបណ្តុះបណ្តាលផ្ទាល់ក្នុងថ្នាក់រៀន',
-          duration: '៥ សប្តាហ៍',
-          type: 'មេរៀនដឹកនាំដោយគ្រូ និងសិក្ខាសាលាអនុវត្ត',
-          materials: 'ឯកសារបោះពុម្ព សន្លឹកកិច្ចការ និងសកម្មភាពហ្វឹកហាត់',
-        },
-        learn: [
-          'ចំណេះដឹងអំពីវិស័យអាកាសចរណ៍ និងតួនាទីរបស់បុគ្គលិកបម្រើការលើយន្តហោះ',
-          'ការទំនាក់ទំនង និងការហាត់និយាយភាសាអង់គ្លេស',
-          'ការតុបតែងខ្លួន ឥរិយាបថ និងភាសាកាយវិការប្រកបដោយវិជ្ជាជីវៈ',
-          'ការដើរតួអំពីសេវាកម្មអតិថិជន និងការទំនាក់ទំនងជាមួយអ្នកដំណើរ',
-          'ការរៀបចំ CV និងការណែនាំអំពីការដាក់ពាក្យ',
-          'ការក្លែងធ្វើសម្ភាសន៍ផ្ទាល់ ដូចក្រុមហ៊ុនអាកាសចរណ៍',
-          'ការពិភាក្សាជាក្រុម និងការហាត់សមសម្រាប់ថ្ងៃវាយតម្លៃ',
-        ],
-        benefits: ['ការគាំទ្រផ្ទាល់ពីគ្រូ', 'ការហ្វឹកហាត់អនុវត្តជាក់ស្តែង', 'ការហាត់តុបតែងខ្លួនប្រកបដោយវិជ្ជាជីវៈ', 'ការក្លែងធ្វើសម្ភាសន៍ដូចការពិត', 'មតិកែលម្អផ្ទាល់ខ្លួនលើការអនុវត្ត', 'សកម្មភាពកសាងទំនុកចិត្ត'],
-        cta: 'ចុះឈ្មោះកម្មវិធីរៀនក្នុងថ្នាក់',
-      },
-    },
-    online: {
-      en: {
-        num: 'Program 02', label: 'Online program',
-        title: 'Online Cabin Crew Preparation Program',
-        tag: 'Learn Anywhere. Prepare with Confidence.',
-        desc: 'A flexible online training program for aspiring cabin crew candidates who want to prepare for airline recruitment from home.',
-        facts: {
-          format: 'Online classes via Zoom / Google Meet',
-          duration: '5 weeks',
-          type: 'Live online sessions and recorded lessons',
-          materials: 'Digital notes, worksheets and practice exercises',
-        },
-        learn: [
-          'Introduction to the aviation industry and cabin crew responsibilities',
-          'English communication and speaking skills',
-          'Cabin crew grooming and professional personality',
-          'Customer service and passenger handling',
-          'Airline CV and application preparation',
-          'Airline interview questions and answers',
-          'Group discussion and online mock interviews',
-        ],
-        benefits: ['Flexible learning schedule', 'Learn from any location', 'Instructor guidance and feedback', 'Recorded lessons for revision', 'Interview preparation and practice'],
-        cta: 'Enroll in the online program',
-      },
-      km: {
-        num: 'កម្មវិធី ០២', label: 'កម្មវិធីអនឡាញ',
-        title: 'កម្មវិធីត្រៀមខ្លួនជាបុគ្គលិកបម្រើការលើយន្តហោះ (អនឡាញ)',
-        tag: 'រៀនគ្រប់ទីកន្លែង។ ត្រៀមខ្លួនដោយទំនុកចិត្ត។',
-        desc: 'កម្មវិធីបណ្តុះបណ្តាលអនឡាញដែលអាចបត់បែនបាន សម្រាប់បេក្ខជនដែលចង់ត្រៀមខ្លួនសម្រាប់ការជ្រើសរើសបុគ្គលិករបស់ក្រុមហ៊ុនអាកាសចរណ៍ពីផ្ទះ។',
-        facts: {
-          format: 'ថ្នាក់អនឡាញតាម Zoom / Google Meet',
-          duration: '៥ សប្តាហ៍',
-          type: 'វគ្គផ្ទាល់តាមអនឡាញ និងមេរៀនថតទុក',
-          materials: 'ឯកសារឌីជីថល សន្លឹកកិច្ចការ និងលំហាត់អនុវត្ត',
-        },
-        learn: [
-          'សេចក្តីផ្តើមអំពីវិស័យអាកាសចរណ៍ និងតួនាទីរបស់បុគ្គលិកបម្រើការលើយន្តហោះ',
-          'ជំនាញទំនាក់ទំនង និងការនិយាយភាសាអង់គ្លេស',
-          'ការតុបតែងខ្លួន និងបុគ្គលិកលក្ខណៈប្រកបដោយវិជ្ជាជីវៈ',
-          'សេវាកម្មអតិថិជន និងការយកចិត្តទុកដាក់អ្នកដំណើរ',
-          'ការរៀបចំ CV និងពាក្យសុំការងារអាកាសចរណ៍',
-          'សំណួរ និងចម្លើយសម្ភាសន៍របស់ក្រុមហ៊ុនអាកាសចរណ៍',
-          'ការពិភាក្សាជាក្រុម និងការសម្ភាសន៍សាកល្បងតាមអនឡាញ',
-        ],
-        benefits: ['កាលវិភាគសិក្សាបត់បែន', 'រៀនពីគ្រប់ទីកន្លែង', 'ការណែនាំ និងមតិកែលម្អពីគ្រូ', 'មេរៀនថតទុកសម្រាប់រំលឹក', 'ការត្រៀម និងហាត់សមសម្ភាសន៍'],
-        cta: 'ចុះឈ្មោះកម្មវិធីអនឡាញ',
-      },
-    },
-  };
+     Text for both programs, in English and Khmer, plus which programs show and
+     whether they are open or "coming soon", all come from the site content. */
+  Object.entries(CONTENT.programs || {}).forEach(([key, p]) => { PROGRAMS[key] = { en: P.programView(p, 'en'), km: P.programView(p, 'km') }; });
 
   // slide a pill under the active button of a segmented control
   const placePill = (pill, el) => {
@@ -362,62 +261,27 @@
     pill.style.setProperty('--px', `${el.offsetLeft}px`);
     pill.style.setProperty('--pw', `${el.offsetWidth}px`);
   };
-  const setEnrollTarget = (btn, key) => {
-    btn.dataset.enroll = key;
-    const url = STATUS[key] === 'open' && FORMS[key];
-    btn.href = url || '#consult';
-    if (url) { btn.target = '_blank'; btn.rel = 'noopener'; } else { btn.removeAttribute('target'); }
-  };
 
   const enrollBar = document.querySelector('[data-enroll-bar]');
   const pgm = document.querySelector('[data-pgm]');
   let currentSoon = false; // selected program is "coming soon": no enroll button, no sticky bar
   if (pgm) {
     const tablist = pgm.querySelector('[role="tablist"]');
-    // drop hidden programs; with only one left there is nothing to switch
-    pgm.querySelectorAll('[role="tab"]').forEach((t) => { if (STATUS[t.dataset.format] === 'hidden') t.remove(); });
-    const tabs = [...pgm.querySelectorAll('[role="tab"]')];
-    if (!tabs.length) {
-      pgm.hidden = true;
-    } else {
-      if (tabs.length < 2) tablist.hidden = true;
-      tabs.forEach((t) => { t.querySelector('[data-soon]').hidden = STATUS[t.dataset.format] !== 'coming-soon'; });
-    }
+    // cms.js hides the tabs of hidden programs, marks "coming soon" ones and selects the first open program
+    const firstKey = P.renderPrograms(CONTENT, lang);
+    const tabs = [...pgm.querySelectorAll('[role="tab"]')].filter((t) => !t.hidden);
     const pill = pgm.querySelector('.pgm__pill');
     const panel = pgm.querySelector('[role="tabpanel"]');
-    const F = (k) => panel.querySelector(`[data-f="${k}"]`);
-    const notice = panel.querySelector('[data-pgm-notice]');
-    const enrollBtn = panel.querySelector('[data-pgm-enroll]');
-    const notifyBtn = panel.querySelector('[data-pgm-notify]');
-    // start on the first open program
-    let current = Math.max(0, tabs.findIndex((t) => STATUS[t.dataset.format] === 'open'));
+    let current = Math.max(0, tabs.findIndex((t) => t.dataset.format === firstKey));
 
+    const flashTile = (dd) => {
+      const tile = dd.parentElement;
+      tile.classList.remove('is-changed');
+      void tile.offsetWidth;
+      tile.classList.add('is-changed');
+    };
     const fill = (key, { flash = true } = {}) => {
-      const p = PROGRAMS[key][lang];
-      F('num').textContent = p.num;
-      F('title').textContent = p.title;
-      F('tag').textContent = p.tag;
-      F('desc').textContent = p.desc;
-      F('cta').textContent = p.cta;
-      Object.entries(p.facts).forEach(([k, v]) => {
-        const dd = F(k);
-        if (dd.textContent === v) return;
-        dd.textContent = v;
-        if (!flash) return;
-        const tile = dd.parentElement;
-        tile.classList.remove('is-changed');
-        void tile.offsetWidth;
-        tile.classList.add('is-changed');
-      });
-      F('learn').innerHTML = p.learn.map((t, i) => `<li style="--ci:${i}"><span>${esc(t)}</span></li>`).join('');
-      F('benefits').innerHTML = p.benefits.map((t) => `<li>${esc(t)}</li>`).join('');
-      currentSoon = STATUS[key] === 'coming-soon';
-      notice.hidden = !currentSoon;
-      enrollBtn.hidden = currentSoon;
-      notifyBtn.hidden = !currentSoon;
-      document.querySelectorAll('[data-pgm-enroll], [data-enroll-bar] [data-enroll]').forEach((b) => setEnrollTarget(b, key));
-      const label = enrollBar && enrollBar.querySelector('[data-bar-label]');
-      if (label) label.textContent = p.label;
+      currentSoon = P.fillProgram(key, lang, CONTENT, flash ? flashTile : null);
       if (enrollBar) enrollBar.dispatchEvent(new Event('wm:sync'));
     };
 
@@ -442,9 +306,7 @@
     };
 
     if (tabs.length) {
-      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === current)); t.tabIndex = k === current ? 0 : -1; });
-      panel.setAttribute('aria-labelledby', tabs[current].id);
-      fill(tabs[current].dataset.format, { flash: false });
+      currentSoon = P.programStatus(CONTENT)[firstKey] === 'coming-soon';
       langHooks.push(() => fill(tabs[current].dataset.format, { flash: false }));
     }
     tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
@@ -488,134 +350,16 @@
   }
 
   /* ---------------- Airline recruitment listings ----------------
-     Edit this list to update the "Airline jobs" section.
-     status: 'open' (recruiting now) | 'upcoming' (dates announced, not yet open) | 'watch' (no dates yet)
-     dates:  'YYYY-MM-DD'. Past dates are struck through automatically, and an airline whose
-             dates have all passed moves to the watchlist as "Closed".
-     region: 'me' (Middle East) | 'asia' */
-  const RECRUITMENT = [
-    {
-      name: 'Emirates', code: 'EK', region: 'me', status: 'open',
-      base: 'Based in Dubai, UAE',
-      role: 'Cabin Crew recruitment in Southeast Asia. <b>Invitation only:</b> apply online first and wait for an invitation before you attend.',
-      url: 'https://www.emiratesgroupcareers.com/cabin-crew/', urlLabel: 'Apply on Emirates Group Careers',
-      checked: 'Nov 2026',
-      dates: [
-        { date: '2026-12-07', city: 'Kuala Lumpur', country: 'Malaysia', note: 'Invitation only' },
-        { date: '2026-12-09', city: 'Singapore', country: 'Singapore', note: 'Invitation only' },
-        { date: '2026-12-21', city: 'Jakarta', country: 'Indonesia', note: 'Invitation only' },
-      ],
-      reqs: [
-        ['age', '21+', 'Minimum age'], ['height', '160 cm', 'Minimum height'], ['edu', 'Diploma', 'High school, minimum'],
-        ['lang', 'English', 'Fluent, spoken & written'], ['team', 'Teamwork', 'Strong communication skills'],
-        ['tattoo', 'No tattoos', 'None visible'], ['visa', 'UAE visa', 'Must be eligible'],
-      ],
-    },
-    { name: 'Vietjet Air', code: 'VJ', region: 'asia', status: 'watch', base: 'Based in Ho Chi Minh City, Vietnam', note: 'Cabin crew recruitment days are posted on the careers site.', url: 'https://careers.vietjetair.com/' },
-    { name: 'flydubai', code: 'FZ', region: 'me', status: 'watch', base: 'Based in Dubai, UAE', note: 'Cabin crew open days are announced on the careers site.', url: 'https://careers.flydubai.com/' },
-    { name: 'AirAsia', code: 'AK', region: 'asia', status: 'watch', base: 'Bases across Southeast Asia', note: 'Walk-in interviews are announced on the careers site.', url: 'https://careers.airasia.com/' },
-    { name: 'Qatar Airways', code: 'QR', region: 'me', status: 'watch', base: 'Based in Doha, Qatar', note: 'Open days are announced on the careers portal.', url: 'https://careers.qatarairways.com/' },
-    { name: 'Etihad Airways', code: 'EY', region: 'me', status: 'watch', base: 'Based in Abu Dhabi, UAE', note: 'Recruitment events are posted on the careers site.', url: 'https://careers.etihad.com/' },
-    { name: 'Riyadh Air', code: 'RX', region: 'me', status: 'watch', base: 'Based in Riyadh, Saudi Arabia', note: 'Cabin crew recruitment events are announced on the careers site.', url: 'https://www.riyadhair.com/en/careers/cabin-crew' },
-    { name: 'Cathay Pacific', code: 'CX', region: 'asia', status: 'watch', base: 'Based in Hong Kong', note: 'Online applications open periodically.', url: 'https://careers.cathaypacific.com/' },
-  ];
-
-  const REQ_ICONS = {
-    age: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-    height: '<path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/>',
-    edu: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
-    lang: '<path d="M4 5h16v11H9l-5 4z"/>',
-    team: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 7.5-3.4"/>',
-    tattoo: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
-    visa: '<rect x="4" y="3" width="18" height="18" rx="2"/><circle cx="13" cy="10" r="3"/><path d="M9 17h8"/>',
-  };
-  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  // whole days between today and a date, both counted in Phnom Penh time (UTC+7)
-  const ppDay = (ms) => Math.floor((ms + 7 * 36e5) / 864e5);
-  const daysAway = (iso) => ppDay(Date.parse(`${iso}T12:00:00+07:00`)) - ppDay(Date.now());
-  const relLabel = (d) => (d < 0 ? 'Passed' : d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : `In ${d} days`);
-
+     cms.js draws the list (CMS → "Airline jobs", or content-defaults.js); this adds the filters. */
   const jobsRoot = document.querySelector('[data-jobs-root]');
   if (jobsRoot) {
-    const listings = RECRUITMENT.map((a) => {
-      const dates = (a.dates || []).map((d) => ({ ...d, away: daysAway(d.date) }));
-      const next = dates.filter((d) => d.away >= 0).sort((x, y) => x.away - y.away)[0];
-      let status = a.status;
-      if (dates.length && !next) status = 'closed';
-      return { ...a, dates, next, status, live: status === 'open' || status === 'upcoming' };
-    });
-    const live = listings.filter((a) => a.live).sort((x, y) => (x.next ? x.next.away : 999) - (y.next ? y.next.away : 999));
-    const rest = listings.filter((a) => !a.live);
-
-    const logo = (a) => `<span class="job__logo" aria-hidden="true">${esc(a.code)}</span>`;
-    const STATUS_TEXT = { open: 'Recruiting now', upcoming: 'Dates announced', closed: 'Closed', watch: 'No open day announced' };
-    const statusChip = (a) => `<span class="status status--${a.status}"><i></i>${STATUS_TEXT[a.status]}</span>`;
-    const vt = (a) => `view-transition-name: job-${a.code.toLowerCase()}`;
-    const chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-
-    const dateRow = (d) => {
-      const [, m, day] = d.date.split('-');
-      const soon = d.away >= 0 && d.away <= 3;
-      return `<li class="${d.away < 0 ? 'is-past' : ''}">
-        <span class="date-tile"><b>${day}</b><small>${MONTHS[+m - 1]}</small></span>
-        <span class="date-city">${esc(d.city)}<small>${esc(d.country)}${d.note ? ` · ${esc(d.note)}` : ''}</small></span>
-        <span class="rel${soon ? ' rel--soon' : ''}">${relLabel(d.away)}</span>
-      </li>`;
-    };
-
-    const liveCard = (a) => `
-      <li class="job-card" data-region="${a.region}" data-live style="${vt(a)}">
-        <div class="job-card__main">
-          <div class="job__top">${logo(a)}<div><h4 class="job__name">${esc(a.name)}</h4><p class="job__base">${esc(a.base)}</p></div></div>
-          ${statusChip(a)}
-          <p class="job__role">${a.role || ''}</p>
-          ${a.dates.length ? `<h5 class="job__sub">Assessment days</h5><ul class="dates">${a.dates.map(dateRow).join('')}</ul>` : ''}
-        </div>
-        <div class="job-card__side">
-          ${a.reqs ? `
-            <h5 class="job__sub">What they look for</h5>
-            <ul class="req-chips">${a.reqs.slice(0, 4).map((r) => `<li><b>${esc(r[1])}</b>${esc(r[2].split(',')[0])}</li>`).join('')}</ul>
-            <details class="more">
-              <summary>See all ${a.reqs.length} requirements ${chevron}</summary>
-              <ul class="reqs__list">${a.reqs.map((r, i) => `<li style="--ci:${i}"><span class="reqs__ico"><svg viewBox="0 0 24 24">${REQ_ICONS[r[0]] || ''}</svg></span><div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></li>`).join('')}</ul>
-            </details>` : ''}
-          <div class="job-card__actions">
-            <a class="btn btn--primary btn--sm" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.urlLabel || 'Official careers site')} <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--ghost-light btn--sm" href="#program">Prepare for ${esc(a.name)}</a>
-          </div>
-          <p class="job__checked">Checked ${esc(a.checked || '')}. Always confirm details on the official site.</p>
-        </div>
-      </li>`;
-
-    const watchRow = (a) => {
-      const last = a.dates.length ? a.dates[a.dates.length - 1] : null;
-      const note = a.status === 'closed' && last ? `Last assessment day was ${+last.date.slice(8)} ${MONTHS[+last.date.slice(5, 7) - 1]}.` : (a.note || '');
-      return `
-      <li data-region="${a.region}" style="${vt(a)}">
-        ${logo(a)}
-        <div class="watch__name"><b>${esc(a.name)}</b><small>${esc(a.base)}</small></div>
-        <p class="watch__note">${statusChip(a)}<span>${esc(note)}</span></p>
-        <a class="job__link" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="${esc(a.name)} official careers site">Careers site <span aria-hidden="true">↗</span></a>
-      </li>`;
-    };
-
-    jobsRoot.innerHTML = `
-      ${live.length ? `<section class="jobs-group" data-group aria-label="Recruiting now">
-        <div class="jobs-group__head jobs-group__head--live"><h3 data-ui="liveHead">${esc(ui().liveHead)}</h3><span data-group-count>${live.length}</span></div>
-        <ul class="live">${live.map(liveCard).join('')}</ul>
-      </section>` : ''}
-      ${rest.length ? `<section class="jobs-group" data-group aria-label="Watchlist">
-        <div class="jobs-group__head"><h3 data-ui="watchHead">${esc(ui().watchHead)}</h3><span data-group-count>${rest.length}</span></div>
-        <ul class="watch">${rest.map(watchRow).join('')}</ul>
-      </section>` : ''}
-      <p class="jobs-empty" data-jobs-empty hidden></p>`;
+    P.renderJobs(CONTENT, lang);
     const emptyEl = jobsRoot.querySelector('[data-jobs-empty]');
     const relabelJobs = () => {
       const t = ui();
       jobsRoot.querySelectorAll('[data-ui]').forEach((el) => { el.textContent = t[el.dataset.ui]; });
-      emptyEl.innerHTML = `${esc(t.empty)} <a href="https://t.me/wingmakerkh" target="_blank" rel="noopener">${esc(t.emptyLink)}</a>${esc(t.emptyTail)}`;
+      emptyEl.innerHTML = P.jobsEmptyHTML(lang, CONTENT);
     };
-    relabelJobs();
 
     // cursor-follow glow on live cards
     jobsRoot.addEventListener('pointermove', (e) => {
@@ -665,14 +409,8 @@
     if (document.fonts) document.fonts.ready.then(syncFilterPill);
   }
 
-  /* ---------------- Seats line under tuition (date from site-config.js) ---------------- */
-  const offer = document.getElementById('offer');
-  const renderOffer = () => {
-    if (!offer) return;
-    const start = INTAKE.date ? new Date(`${INTAKE.date}T13:30:00+07:00`) : null; // Phnom Penh is UTC+7
-    offer.innerHTML = start && Date.now() < start ? ui().seats(esc(fmtDate(INTAKE.date))) : '';
-    offer.hidden = !offer.innerHTML;
-  };
+  /* ---------------- Seats line under tuition (date from the site settings) ---------------- */
+  const renderOffer = () => P.renderOffer(CONTENT, lang);
   renderOffer();
 
   /* ---------------- Language switch ---------------- */
@@ -689,10 +427,18 @@
     langHooks.forEach((fn) => fn());
     window.dispatchEvent(new Event('resize')); // re-measure nav bubble and switch pills for the new text widths
   };
-  langBtns.forEach((b) => {
-    b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
-    b.addEventListener('click', () => setLang(b.dataset.lang));
-  });
+  if (BUILT) {
+    // the language links go to the other page: remember the choice and stay on the same section
+    langBtns.forEach((a) => a.addEventListener('click', (e) => {
+      try { localStorage.setItem('wm-lang', a.dataset.lang); } catch (err) { /* storage blocked */ }
+      if (location.hash && a.href) { e.preventDefault(); location.href = a.href.split('#')[0] + location.hash; }
+    }));
+  } else {
+    langBtns.forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+      b.addEventListener('click', () => setLang(b.dataset.lang));
+    });
+  }
 
   /* ---------------- Count-up stat ---------------- */
   const counters = document.querySelectorAll('[data-count]');
@@ -799,7 +545,7 @@
         let groupHTML = '';
         for (let i = 0; i < n; i++) {
           const name = POOL[(c * 5 + i) % POOL.length];
-          groupHTML += `<img src="assets/${name}.webp" alt="" width="400" height="400" loading="lazy" decoding="async">`;
+          groupHTML += `<img src="${ASSET_ROOT}assets/${name}.webp" alt="" width="400" height="400" loading="lazy" decoding="async">`;
         }
         track.innerHTML = `<div class="mosaic__group">${groupHTML}</div><div class="mosaic__group">${groupHTML}</div>`;
         col.appendChild(track);
@@ -814,7 +560,7 @@
 
   /* ---------------- Meet the team: crew spotlight tabs ---------------- */
   const crew = document.querySelector('[data-crew]');
-  if (crew) {
+  if (crew && crew.querySelector('[role="tab"]')) {
     const tablist = crew.querySelector('[role="tablist"]');
     const tabs = [...tablist.querySelectorAll('[role="tab"]')];
     const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
@@ -888,4 +634,4 @@
     }, { threshold: 0.25 });
     crewIO.observe(crew);
   }
-})();
+});

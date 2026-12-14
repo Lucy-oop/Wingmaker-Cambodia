@@ -1,0 +1,298 @@
+{
+  "_about": "Test content for the publish step: node scripts/build.mjs --fixture scripts/fixtures/sample.json --out /tmp/site && node scripts/check-build.mjs /tmp/site. Rows look like the Supabase tables; 'expect' lists text that must appear on each built page, a text starting with '!' must not appear, and a page name starting with '!' must not be built.",
+  "site_content": [
+    {
+      "key": "settings",
+      "updated_at": "2026-12-10T08:00:00Z",
+      "value": {
+        "programs": {
+          "offline": "open",
+          "online": "coming-soon"
+        },
+        "intake": {
+          "date": "2099-02-01",
+          "days": {
+            "en": "Mon & Wed",
+            "km": "ច័ន្ទ និង ពុធ"
+          },
+          "time": {
+            "en": "9:00–12:00 AM",
+            "km": "ម៉ោង ៩:០០–១២:០០ ព្រឹក"
+          },
+          "duration": {
+            "en": "6 weeks",
+            "km": "៦ សប្តាហ៍"
+          }
+        },
+        "enrollForms": {
+          "offline": "https://docs.google.com/forms/d/e/fixture/viewform",
+          "online": ""
+        }
+      }
+    },
+    {
+      "key": "programs",
+      "updated_at": "2026-12-11T08:00:00Z",
+      "value": {
+        "offline": {
+          "title": {
+            "en": "Fixture In-class Program",
+            "km": "កម្មវិធីសាកល្បងក្នុងថ្នាក់"
+          },
+          "duration": {
+            "en": "6 weeks",
+            "km": "៦ សប្តាហ៍"
+          },
+          "learn": [
+            {
+              "en": "Fixture topic one",
+              "km": "ប្រធានបទសាកល្បងទីមួយ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "airlines",
+      "updated_at": "2026-12-12T08:00:00Z",
+      "value": [
+        {
+          "name": "Fixture Airways",
+          "code": "FX",
+          "region": "asia",
+          "status": "open",
+          "base": "Based in Phnom Penh",
+          "role": "Fixture <b>open day</b>",
+          "url": "https://example.com/careers",
+          "checked": "Dec 2026",
+          "dates": [
+            {
+              "date": "2099-03-01",
+              "city": "Phnom Penh",
+              "country": "Cambodia",
+              "note": ""
+            }
+          ],
+          "reqs": [
+            [
+              "age",
+              "21+",
+              "Minimum age"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "updated_at": "2026-12-12T09:00:00Z",
+      "value": {
+        "phone": "+855 12 345 678",
+        "email": "fixture@example.com"
+      }
+    },
+    {
+      "key": "seo",
+      "updated_at": "2026-12-13T08:00:00Z",
+      "value": {
+        "title": {
+          "en": "Fixture title | WingMaker",
+          "km": "ចំណងជើងសាកល្បង | WingMaker"
+        },
+        "description": {
+          "en": "Fixture description for search engines.",
+          "km": "ការពិពណ៌នាសាកល្បង។"
+        },
+        "business": {
+          "street": "Fixture street 1",
+          "district": "Daun Penh",
+          "city": "Phnom Penh",
+          "postalCode": "12000",
+          "lat": "11.5564",
+          "lng": "104.9282",
+          "hours": [
+            {
+              "days": "Mo-Fr",
+              "opens": "08:30",
+              "closes": "17:30"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "text",
+      "updated_at": "2026-12-13T09:00:00Z",
+      "value": {
+        "hero.lead": {
+          "en": "Fixture lead text in English.",
+          "km": "អត្ថបទសាកល្បងជាភាសាខ្មែរ។"
+        }
+      }
+    }
+  ],
+  "expect": {
+    "index.html": [
+      "<title>Fixture title | WingMaker</title>",
+      "Fixture description for search engines.",
+      "Fixture In-class Program",
+      "Fixture topic one",
+      "Fixture Airways",
+      "Fixture lead text in English.",
+      "1 February 2099",
+      "+855 12 345 678",
+      "\"latitude\": 11.5564",
+      "\"opens\": \"08:30\"",
+      "\"startDate\": \"2099-02-01\"",
+      "https://docs.google.com/forms/d/e/fixture/viewform",
+      "id=\"site-docs\"",
+      "blog/fixture-post/",
+      "Fixture blog title",
+      "!Draft that must not appear",
+      "!Scheduled post"
+    ],
+    "km/index.html": [
+      "<title>ចំណងជើងសាកល្បង | WingMaker</title>",
+      "កម្មវិធីសាកល្បងក្នុងថ្នាក់",
+      "អត្ថបទសាកល្បងជាភាសាខ្មែរ។",
+      "១ កុម្ភៈ ២០៩៩",
+      "៦ សប្តាហ៍",
+      "\"inLanguage\": \"km\"",
+      "ចំណងជើងប្លុកសាកល្បង",
+      "blog/fixture-post/"
+    ],
+    "blog/index.html": [
+      "Fixture blog title",
+      "Older English-only post",
+      "!Draft that must not appear",
+      "\"@type\": \"Blog\"",
+      "hreflang=\"km\""
+    ],
+    "km/blog/index.html": [
+      "ចំណងជើងប្លុកសាកល្បង",
+      "!Older English-only post"
+    ],
+    "blog/fixture-post/index.html": [
+      "<title>Fixture blog title | WingMaker</title>",
+      "<h2>A heading written with one hash</h2>",
+      "href=\"../older-post/\"",
+      "href=\"https://example.com\" target=\"_blank\" rel=\"noopener\"",
+      "src=\"../../assets/blog/emirates-open-day.jpg\"",
+      "class=\"table-wrap\"",
+      "!alert(",
+      "!onerror",
+      "\"@type\": \"FAQPage\"",
+      "\"name\": \"Su Htra\"",
+      "Co-Founder &amp; Trainer",
+      "Updated <time datetime=\"2026-12-05\">",
+      "Assessment day",
+      "property=\"og:type\" content=\"article\"",
+      "hreflang=\"km\" href=\"https://wingmaker-kh.com/km/blog/fixture-post/\"",
+      "https://docs.google.com/forms/d/e/fixture/viewform"
+    ],
+    "km/blog/fixture-post/index.html": [
+      "ចំណងជើងប្លុកសាកល្បង",
+      "ថ្ងៃវាយតម្លៃ",
+      "សំណួរសាកល្បង?",
+      "src=\"../../../assets/blog/emirates-open-day.jpg\"",
+      "\"inLanguage\": \"km\""
+    ],
+    "blog/older-post/index.html": [
+      "Older English-only post",
+      "!<link rel=\"alternate\"",
+      "WingMaker Cambodia</b>"
+    ],
+    "!blog/draft-post/index.html": [],
+    "!blog/future-post/index.html": [],
+    "!km/blog/older-post/index.html": []
+  },
+  "blog_posts": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "slug": "fixture-post",
+      "status": "published",
+      "published_at": "2026-12-01T09:00:00+07:00",
+      "updated_at": "2026-12-05T10:00:00+07:00",
+      "doc": {
+        "category": "assessment",
+        "author": "Su Htra",
+        "cover": "assets/blog/emirates-open-day.jpg",
+        "coverAlt": {
+          "en": "Fixture cover",
+          "km": "រូបគម្របសាកល្បង"
+        },
+        "title": {
+          "en": "Fixture blog title",
+          "km": "ចំណងជើងប្លុកសាកល្បង"
+        },
+        "summary": {
+          "en": "Fixture blog summary.",
+          "km": "សេចក្តីសង្ខេបសាកល្បង។"
+        },
+        "body": {
+          "en": "# A heading written with one hash\n\nFixture body with a [site link](blog/older-post/) and an [outside link](https://example.com).\n\n<script>alert('fixture')</script><img src=x onerror=alert(1)>\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n![Fixture picture](assets/blog/emirates-open-day.jpg)",
+          "km": "## ក្បាលអត្ថបទ\n\nអត្ថបទសាកល្បងជាភាសាខ្មែរ។"
+        },
+        "faq": [
+          {
+            "q": {
+              "en": "Fixture question?",
+              "km": "សំណួរសាកល្បង?"
+            },
+            "a": {
+              "en": "Fixture answer.",
+              "km": "ចម្លើយសាកល្បង។"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "slug": "older-post",
+      "status": "published",
+      "published_at": "2026-11-01T09:00:00+07:00",
+      "updated_at": "2026-11-01T09:00:00+07:00",
+      "doc": {
+        "category": "news",
+        "title": {
+          "en": "Older English-only post"
+        },
+        "summary": {
+          "en": "Only in English."
+        },
+        "body": {
+          "en": "Older body text."
+        }
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000003",
+      "slug": "draft-post",
+      "status": "draft",
+      "published_at": "2026-11-01T09:00:00+07:00",
+      "doc": {
+        "title": {
+          "en": "Draft that must not appear"
+        },
+        "body": {
+          "en": "Draft."
+        }
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000004",
+      "slug": "future-post",
+      "status": "published",
+      "published_at": "2099-01-01T09:00:00+07:00",
+      "doc": {
+        "title": {
+          "en": "Scheduled post that must not appear yet"
+        },
+        "body": {
+          "en": "Later."
+        }
+      }
+    }
+  ]
+}
