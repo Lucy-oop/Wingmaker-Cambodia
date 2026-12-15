@@ -168,9 +168,10 @@ The Emirates open day post is ready in [`supabase/first-post.sql`](supabase/firs
 1. Run that file in the SQL Editor. It adds the post as a **draft** and does nothing if it is already there.
 2. In the editor open **Blog**, open the post, read it through, and press **Publish**.
 
-Before the post is in the database, the publish step shows the same post from
+Until the website is connected to Supabase (step 4), the publish step shows the same post from
 [`supabase/first-post.json`](supabase/first-post.json), so the page `/blog/emirates-cabin-crew-open-day-phnom-penh/`
-exists from the first publish.
+exists from the first publish. Once it is connected, the website shows only posts published in the editor, so the
+post is off the website from step 4 until you press **Publish** here. Do steps 4 to 7 in one sitting.
 
 ### Step 8: Sign in and turn off public sign-ups
 

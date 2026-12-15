@@ -267,11 +267,11 @@ window.SITE_DEFAULTS = {
       role: 'Cabin Crew recruitment in Southeast Asia. <b>Invitation only:</b> apply online first and wait for an invitation before you attend.',
       url: 'https://www.emiratesgroupcareers.com/cabin-crew/',
       urlLabel: 'Apply on Emirates Group Careers',
-      checked: 'Nov 2026',
+      checked: 'Dec 2026',
       dates: [
         { date: '2026-12-07', city: 'Kuala Lumpur', country: 'Malaysia', note: 'Invitation only' },
         { date: '2026-12-09', city: 'Singapore', country: 'Singapore', note: 'Invitation only' },
-        { date: '2026-12-21', city: 'Jakarta', country: 'Indonesia', note: 'Invitation only' },
+        { date: '2027-01-05', city: 'Phuket', country: 'Thailand', note: 'Invitation only' },
       ],
       reqs: [
         { icon: 'age', title: '21+', detail: 'Minimum age' },
