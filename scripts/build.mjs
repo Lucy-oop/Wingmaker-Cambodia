@@ -581,7 +581,8 @@ const buildPost = (p, l, shells) => {
           ? { '@type': 'Person', '@id': `${SITE}/#person-${slug(member.name)}`, name: member.name, jobTitle: role || undefined, url: `${SITE}/#team` }
           : { '@type': 'Organization', name: 'WingMaker Cambodia', url: `${SITE}/` },
         publisher: { '@id': ORG_ID },
-        isPartOf: { '@id': `${pageUrl(blogDir(l))}#blog` },
+        // the blog is described in full on /blog/; name it here too so each post's data stands on its own
+        isPartOf: { '@type': 'Blog', '@id': `${pageUrl(blogDir(l))}#blog`, name: t.indexTitle, url: pageUrl(blogDir(l)) },
       },
       organization(CONTENT),
       breadcrumb([[t.home, pageUrl(homeDir(l))], [t.blog, pageUrl(blogDir(l))], [title]]),
