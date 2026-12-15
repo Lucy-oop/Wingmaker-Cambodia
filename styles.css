@@ -1123,8 +1123,7 @@ html[lang="km"] .nav__link { font-size: .9rem; }
 
 
 /* ---------------- Dec 2026 tweaks ---------------- */
-/* hero photo: brighter, bluer sky */
-.hero__bg { filter: brightness(1.14) saturate(1.28) contrast(1.03) hue-rotate(-4deg); }
+/* hero photo: shown as supplied (assets/hero-final.webp is already brightened; the old photo needed a CSS boost here) */
 
 /* CTA banner (cyan): keep buttons readable on cyan */
 .cta .kicker--light { color: var(--navy-900); }
